@@ -12,6 +12,7 @@ import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.screens.DataEntryScreen
 import com.example.finalprojectbudgetapp.ui.screens.DataEntryViewModel
 import com.example.finalprojectbudgetapp.ui.screens.DataListScreen
+import com.example.finalprojectbudgetapp.ui.screens.DataListViewModel
 import com.example.finalprojectbudgetapp.ui.screens.EntryDetailsScreen
 import com.example.finalprojectbudgetapp.ui.screens.HomeScreen
 
@@ -29,6 +30,9 @@ fun BudgetApp() {
 
     val dataEntryViewModel: DataEntryViewModel = viewModel()
     val dataEntryUiState by dataEntryViewModel.uiState.collectAsState()
+
+    val dataListViewModel: DataListViewModel = viewModel()
+    val dataListUiState by dataListViewModel.uiState.collectAsState()
 
     val expensesViewModel: ExpensesViewModel = viewModel()
     val expenses by expensesViewModel.expenses.collectAsState()
@@ -55,6 +59,8 @@ fun BudgetApp() {
             DataListScreen(
                 navController,
                 expensesViewModel,
+                dataListViewModel,
+                dataListUiState
                 //expenses
             )
         }

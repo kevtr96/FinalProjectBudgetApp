@@ -105,9 +105,13 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
     val expensesFiltered: StateFlow<List<Expense>> = _expensesFiltered.asStateFlow()
 
     // Used to pass the args to query from app
-    fun filterExpenses(month: Int, year: Int) {
+    fun filterExpenses(month: Int?, year: Int?) {
         viewModelScope.launch {
-            _expensesFiltered.value = repository.filter(month, year)
+            if (month != null && year != null ) {
+                _expensesFiltered.value = repository.filter(month, year)
+            } else {
+                _expensesFiltered.value = repository.filter(0, 0)
+            }
         }
     }
 
