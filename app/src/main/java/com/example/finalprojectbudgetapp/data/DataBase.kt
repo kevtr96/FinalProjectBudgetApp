@@ -21,6 +21,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
+import java.util.Calendar
+
+val cal = Calendar.getInstance()
+val currentMonth = cal.get(Calendar.MONTH) + 1
+val currentYear = cal.get(Calendar.YEAR) % 100
 
 @Entity(tableName = "Expenses")
 data class Expense(
@@ -32,7 +38,15 @@ data class Expense(
     val day: Int?,
     val month: Int?,
     val year: Int?
-)
+) {
+    fun amountInDollars(): String {
+        var amount = "0.00"
+        if (this.amount != null) {
+            amount = NumberFormat.getCurrencyInstance().format(this.amount / 100.0)
+        }
+        return amount
+    }
+}
 
 @Dao
 interface ExpensesDao {
@@ -43,10 +57,10 @@ interface ExpensesDao {
     suspend fun filterExpenses(month: Int, year: Int): List<Expense>
 
     @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year ORDER BY day DESC")
-    suspend fun thisMonth(month: Int, year: Int): List<Expense>
+    fun thisMonth(month: Int = currentMonth, year: Int = currentYear): Flow<List<Expense>>
 
     @Query("SELECT * FROM Expenses WHERE year = :year ORDER BY day DESC")
-    suspend fun yearToDate(year: Int): List<Expense>
+    fun yearToDate(year: Int = currentYear): Flow<List<Expense>>
 
     @Query ("SELECT * FROM Expenses WHERE id = :id")
     suspend fun getExpense(id: Int): Expense?
@@ -78,17 +92,11 @@ fun createDatabase(context: Context): ExpensesDatabase {
 
 class ExpensesRepository(private val expensesDao: ExpensesDao) {
     val allExpenses: Flow<List<Expense>> = expensesDao.getAllExpenses()
+    val thisMonth: Flow<List<Expense>> = expensesDao.thisMonth()
+    val yearToDate: Flow<List<Expense>> = expensesDao.yearToDate()
 
     suspend fun filter(month: Int, year: Int): List<Expense> {
         return expensesDao.filterExpenses(month, year)
-    }
-
-    suspend fun thisMonth(month: Int, year: Int): List<Expense> {
-        return expensesDao.thisMonth(month, year)
-    }
-
-    suspend fun yearToDate(year: Int): List<Expense> {
-        return expensesDao.yearToDate(year)
     }
 
     suspend fun get(id: Int): Expense? {
@@ -120,6 +128,20 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
             initialValue = emptyList()
         )
 
+    val thisMonth: StateFlow<List<Expense>> = repository.thisMonth
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
+    val yearToDate: StateFlow<List<Expense>> = repository.yearToDate
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
     val _expensesFiltered = MutableStateFlow<List<Expense>>(emptyList())
     val expensesFiltered: StateFlow<List<Expense>> = _expensesFiltered.asStateFlow()
 
@@ -130,24 +152,6 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
             } else {
                 _expensesFiltered.value = repository.filter(0, 0)
             }
-        }
-    }
-
-    val _expensesThisMonth = MutableStateFlow<List<Expense>>(emptyList())
-    val expensesThisMonth: StateFlow<List<Expense>> = _expensesThisMonth.asStateFlow()
-
-    fun thisMonth(month: Int, year: Int) {
-        viewModelScope.launch {
-            _expensesThisMonth.value = repository.thisMonth(month, year)
-        }
-    }
-
-    val _expensesYearToDate = MutableStateFlow<List<Expense>>(emptyList())
-    val expensesYearToDate: StateFlow<List<Expense>> = _expensesYearToDate.asStateFlow()
-
-    fun yearToDate(year: Int) {
-        viewModelScope.launch {
-            _expensesYearToDate.value = repository.yearToDate(year)
         }
     }
 

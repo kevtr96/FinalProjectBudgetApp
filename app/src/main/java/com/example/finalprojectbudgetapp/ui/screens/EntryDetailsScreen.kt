@@ -77,7 +77,7 @@ fun EntryDetailsScreen(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         Text(
-                            text = "Amount: " + centsToDollars(e.amount),
+                            text = "Amount: " + e.amountInDollars(),
                             modifier = Modifier.padding(
                                 start = 4.dp,
                                 end = 4.dp,

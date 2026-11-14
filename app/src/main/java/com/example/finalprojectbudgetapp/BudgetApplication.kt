@@ -17,7 +17,6 @@ import com.example.finalprojectbudgetapp.ui.screens.DataListViewModel
 import com.example.finalprojectbudgetapp.ui.screens.EntryDetailsScreen
 import com.example.finalprojectbudgetapp.ui.screens.HomeScreen
 import com.example.finalprojectbudgetapp.ui.screens.HomeScreenViewModel
-import java.util.Calendar
 
 object AppScreens {
     val HOME_SCREEN = "Home Screen"
@@ -30,10 +29,6 @@ object AppScreens {
 
 @Composable
 fun BudgetApp() {
-    val cal = Calendar.getInstance()
-    val currentMonth = cal.get(Calendar.MONTH) + 1
-    val currentYear = cal.get(Calendar.YEAR) % 100
-
     val navController = rememberNavController()
 
     val homeScreenViewModel: HomeScreenViewModel = viewModel()
@@ -47,10 +42,8 @@ fun BudgetApp() {
 
     val expensesViewModel: ExpensesViewModel = viewModel()
     val allExpenses by expensesViewModel.expenses.collectAsState()
-    expensesViewModel.thisMonth(currentMonth, currentYear)
-    val monthExpenses by expensesViewModel.expensesThisMonth.collectAsState()
-    expensesViewModel.yearToDate(currentYear)
-    val ytdExpenses by expensesViewModel.expensesYearToDate.collectAsState()
+    val monthExpenses by expensesViewModel.thisMonth.collectAsState()
+    val ytdExpenses by expensesViewModel.yearToDate.collectAsState()
 
     NavHost(
         navController = navController,

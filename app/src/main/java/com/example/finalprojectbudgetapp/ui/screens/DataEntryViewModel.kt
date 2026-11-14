@@ -11,7 +11,14 @@ data class DataEntryUiState(
     var amount: String = "",
     var description: String = "",
     var date: String = ""
-)
+) {
+    fun amountValidated(): Int {
+        var rawInput = this.amount.toDoubleOrNull()
+        if (rawInput == null) { rawInput = 0.0 }
+        var finalAmount = rawInput * 100.0
+        return finalAmount.toInt()
+    }
+}
 
 class DataEntryViewModel: ViewModel() {
     private val _uiState = MutableStateFlow(DataEntryUiState())

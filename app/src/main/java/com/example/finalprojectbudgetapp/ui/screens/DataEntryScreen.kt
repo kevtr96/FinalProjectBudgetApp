@@ -16,13 +16,6 @@ import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 
-fun validateAmountEntry(amount: String): Int {
-    var rawInput = amount.toDoubleOrNull()
-    if (rawInput == null) { rawInput = 0.0 }
-    var finalAmount = rawInput * 100.0
-    return finalAmount.toInt()
-}
-
 @Composable
 fun DataEntryField(
     labelText: String,
@@ -93,7 +86,7 @@ fun DataEntryScreen(
 
                 expensesViewModel.addExpense(
                     name = dataEntryUiState.name,
-                    amount = validateAmountEntry(dataEntryUiState.amount),
+                    amount = dataEntryUiState.amountValidated(),
                     description = dataEntryUiState.description,
                     day = dateProcessed[1].toIntOrNull(),
                     month = dateProcessed[0].toIntOrNull(),
