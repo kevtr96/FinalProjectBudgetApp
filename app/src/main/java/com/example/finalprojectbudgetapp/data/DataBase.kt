@@ -42,6 +42,9 @@ interface ExpensesDao {
     @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year ORDER BY day DESC")
     suspend fun filterExpenses(month: Int, year: Int): List<Expense>
 
+    @Query ("SELECT * FROM Expenses WHERE id = :id")
+    suspend fun getExpense(id: Int): List<Expense>
+
     @Query("DELETE FROM Expenses WHERE id = (SELECT MAX(id) FROM Expenses)")
     suspend fun deleteLastExpense()
 
@@ -74,6 +77,10 @@ class ExpensesRepository(private val expensesDao: ExpensesDao) {
         return expensesDao.filterExpenses(month, year)
     }
 
+    suspend fun get(id: Int): List<Expense> {
+        return expensesDao.getExpense(id)
+    }
+
     suspend fun deleteLast() {
         expensesDao.deleteLastExpense()
     }
@@ -99,12 +106,9 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
             initialValue = emptyList()
         )
 
-    // Used to get the query
     val _expensesFiltered = MutableStateFlow<List<Expense>>(emptyList())
-    // Used to access the query from app
     val expensesFiltered: StateFlow<List<Expense>> = _expensesFiltered.asStateFlow()
 
-    // Used to pass the args to query from app
     fun filterExpenses(month: Int?, year: Int?) {
         viewModelScope.launch {
             if (month != null && year != null ) {
@@ -112,6 +116,15 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
             } else {
                 _expensesFiltered.value = repository.filter(0, 0)
             }
+        }
+    }
+
+    val _specifiedExpense = MutableStateFlow<List<Expense>>(emptyList())
+    val specifiedExpense: StateFlow<List<Expense>> = _specifiedExpense.asStateFlow()
+
+    fun getExpense(id: Int) {
+        viewModelScope.launch {
+            _specifiedExpense.value = repository.get(id)
         }
     }
 

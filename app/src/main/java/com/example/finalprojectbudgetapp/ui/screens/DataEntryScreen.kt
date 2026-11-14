@@ -79,11 +79,6 @@ fun DataEntryScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        /**
-         * TODO:
-         * Field for date, use a split function to parse the day, month, year
-         * */
-
         DataEntryField(
             labelText = "Date: (mm-dd-yy)",
             value = dataEntryUiState.date,
@@ -100,9 +95,9 @@ fun DataEntryScreen(
                     name = dataEntryUiState.name,
                     amount = validateAmountEntry(dataEntryUiState.amount),
                     description = dataEntryUiState.description,
-                    day = dateProcessed[1].toIntOrNull(), // WIP
-                    month = dateProcessed[0].toIntOrNull(), // WIP
-                    year = dateProcessed[2].toIntOrNull() // WIP
+                    day = dateProcessed[1].toIntOrNull(),
+                    month = dateProcessed[0].toIntOrNull(),
+                    year = dateProcessed[2].toIntOrNull()
                 )
 
                 dataEntryViewModel.resetAllFields()

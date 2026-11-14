@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -61,6 +60,7 @@ fun DataEntryFieldSmall(
 @Composable
 fun ExpenseCard(
     expense: Expense,
+    navController: NavController,
     expensesViewModel: ExpensesViewModel
 ) {
     Card (
@@ -69,8 +69,8 @@ fun ExpenseCard(
             color = Color.Gray
         ),
         onClick = {
-            /* WIP: Temporary delete functionality */
-            expensesViewModel.deleteExpense(expense)
+            /*expensesViewModel.deleteExpense(expense)*/
+            navController.navigate(AppScreens.ENTRY_DETAILS_SCREEN)
         },
         modifier = Modifier
             .padding(all = 4.dp)
@@ -98,7 +98,6 @@ fun DataListScreen(
     expensesViewModel: ExpensesViewModel,
     dataListViewModel: DataListViewModel,
     dataListUiState: DataListUiState
-    //expenses: List<Expense>,
 ) {
 
     Column(
@@ -144,11 +143,6 @@ fun DataListScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        /**
-         * TODO:
-         * Month and Year filter and implement functionality for a query like
-         * SELECT * FROM expenses WHERE month == :month AND year == :year ORDER BY day DESC
-         */
         expensesViewModel.filterExpenses(
             month = dataListUiState.month.toIntOrNull(),
             year = dataListUiState.year.toIntOrNull()
@@ -167,20 +161,13 @@ fun DataListScreen(
                 items(expenses) { expense ->
                     ExpenseCard(
                         expense,
+                        navController,
                         expensesViewModel
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                 }
             }
         }
-
-        /*Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = { expensesViewModel.deleteExpense() }
-        ) {
-            Text("Delete last entry")
-        }*/
 
         Spacer(modifier = Modifier.height(16.dp))
 

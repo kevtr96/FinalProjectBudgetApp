@@ -7,7 +7,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.composable
-import com.example.finalprojectbudgetapp.data.Expense
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.screens.DataEntryScreen
 import com.example.finalprojectbudgetapp.ui.screens.DataEntryViewModel
@@ -20,7 +19,6 @@ object AppScreens {
     val HOME_SCREEN = "Home Screen"
     val DATA_ENTRY_SCREEN = "Data Entry Screen"
     val DATA_LIST_SCREEN = "Data List Screen"
-    /* WIP */
     val ENTRY_DETAILS_SCREEN = "Entry Details Screen"
 }
 
@@ -61,7 +59,13 @@ fun BudgetApp() {
                 expensesViewModel,
                 dataListViewModel,
                 dataListUiState
-                //expenses
+            )
+        }
+        composable(route = AppScreens.ENTRY_DETAILS_SCREEN) {
+            EntryDetailsScreen(
+                navController,
+                id = 8,
+                expensesViewModel
             )
         }
     }
