@@ -97,6 +97,18 @@ fun EntryDetailsScreen(
                             Spacer(modifier = Modifier.height(16.dp))
 
                             Text(
+                                text = "Date: " + e.month + "-" + e.day + "-" + e.year,
+                                modifier = Modifier.padding(
+                                    start = 4.dp,
+                                    end = 4.dp,
+                                    top = 2.dp,
+                                    bottom = 2.dp
+                                )
+                            )
+
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            Text(
                                 text = "Description: " + e.description,
                                 modifier = Modifier.padding(
                                     start = 4.dp,

@@ -4,9 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.screens.DataEntryScreen
 import com.example.finalprojectbudgetapp.ui.screens.DataEntryViewModel
@@ -19,7 +21,9 @@ object AppScreens {
     val HOME_SCREEN = "Home Screen"
     val DATA_ENTRY_SCREEN = "Data Entry Screen"
     val DATA_LIST_SCREEN = "Data List Screen"
-    val ENTRY_DETAILS_SCREEN = "Entry Details Screen"
+    val ENTRY_DETAILS_SCREEN = "EntryDetails/{expenseId}"
+
+    fun entryDetails(id: Int) = "EntryDetails/$id"
 }
 
 @Composable
@@ -61,10 +65,14 @@ fun BudgetApp() {
                 dataListUiState
             )
         }
-        composable(route = AppScreens.ENTRY_DETAILS_SCREEN) {
+        composable(
+            route = AppScreens.ENTRY_DETAILS_SCREEN,
+            arguments = listOf(navArgument("expenseId") { type = NavType.IntType})
+        ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getInt("expenseId") ?: 1
             EntryDetailsScreen(
                 navController,
-                id = 8,
+                id = id,
                 expensesViewModel
             )
         }

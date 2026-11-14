@@ -70,7 +70,7 @@ fun ExpenseCard(
         ),
         onClick = {
             /*expensesViewModel.deleteExpense(expense)*/
-            navController.navigate(AppScreens.ENTRY_DETAILS_SCREEN)
+            navController.navigate(AppScreens.entryDetails(expense.id))
         },
         modifier = Modifier
             .padding(all = 4.dp)
@@ -86,7 +86,7 @@ fun ExpenseCard(
             modifier = Modifier.padding(start = 8.dp, end = 8.dp)
         )
         Text(
-            text = "Description: " + expense.description,
+            text = "Date: " + expense.month + "-" + expense.day + "-" + expense.year,
             modifier = Modifier.padding(start = 8.dp, end = 8.dp)
         )
     }
