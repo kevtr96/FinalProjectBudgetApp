@@ -16,12 +16,11 @@ import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 
-fun validateAmountEntry(amount: String): Double {
-    var finalAmount = amount.toDoubleOrNull()
-    if (finalAmount == null) {
-        finalAmount = 0.0
-    }
-    return finalAmount
+fun validateAmountEntry(amount: String): Int {
+    var rawInput = amount.toDoubleOrNull()
+    if (rawInput == null) { rawInput = 0.0 }
+    var finalAmount = rawInput * 100.0
+    return finalAmount.toInt()
 }
 
 @Composable

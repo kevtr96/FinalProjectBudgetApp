@@ -23,6 +23,13 @@ import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.Expense
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
+import java.text.NumberFormat
+
+fun centsToDollars(cents: Int?): String {
+    var output = 0.0
+    if (cents != null) { output = cents / 100.0 }
+    return NumberFormat.getCurrencyInstance().format(output)
+}
 
 @Composable
 fun ExpenseCard(
@@ -48,7 +55,7 @@ fun ExpenseCard(
             modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
         )
         Text(
-            text = "Amount: $" + expense.amount.toString(),
+            text = "Amount: " + centsToDollars(expense.amount),
             modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
         )
         Text(

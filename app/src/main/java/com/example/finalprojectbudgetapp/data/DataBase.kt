@@ -25,7 +25,7 @@ data class Expense(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     val name: String,
-    val amount: Double?,
+    val amount: Int?,
     val description: String
 )
 
@@ -99,7 +99,7 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun addExpense(name: String, amount: Double?, description: String) {
+    fun addExpense(name: String, amount: Int?, description: String) {
         viewModelScope.launch {
             repository.insert(
                 Expense(

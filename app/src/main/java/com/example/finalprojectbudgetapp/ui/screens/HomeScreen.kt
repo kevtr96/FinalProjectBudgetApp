@@ -2,10 +2,14 @@ package com.example.finalprojectbudgetapp.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -19,13 +23,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.Expense
+import java.text.NumberFormat
 
-fun TotalExpenses(expenses: List<Expense>): Double {
+fun TotalExpenses(expenses: List<Expense>): String {
     var total = 0.0
     for (expense in expenses) {
-        total += expense.amount!!
+        total += expense.amount!! / 100.0
     }
-    return total
+    return NumberFormat.getCurrencyInstance().format(total)
 }
 
 @Composable
@@ -49,12 +54,20 @@ fun HomeScreen(
                 width = 2.dp,
                 color = Color.Gray
             ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+            modifier = Modifier.size(width = 264.dp, height = 40.dp)
         ) {
-            Text(
-                text = "Total Expenditure: $" + TotalExpenses(expenses),
-                modifier = Modifier.padding(all = 4.dp)
-            )
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Total Expenditure: " + TotalExpenses(expenses),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .padding(all = 4.dp)
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
