@@ -1,0 +1,104 @@
+package com.example.finalprojectbudgetapp.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import com.example.finalprojectbudgetapp.AppScreens
+import com.example.finalprojectbudgetapp.data.ExpensesViewModel
+
+fun validateAmountEntry(amount: String): Double {
+    var finalAmount = amount.toDoubleOrNull()
+    if (finalAmount == null) {
+        finalAmount = 0.0
+    }
+    return finalAmount
+}
+
+@Composable
+fun DataEntryField(
+    labelText: String,
+    value: String,
+    onValueChange: (String) -> Unit
+) {
+    TextField(
+        label = { Text(labelText) },
+        singleLine = true,
+        value = value,
+        onValueChange = onValueChange
+    )
+}
+
+@Composable
+fun DataEntryScreen(
+    navController: NavController,
+    dataEntryViewModel: DataEntryViewModel,
+    dataEntryUiState: DataEntryUiState,
+    expensesViewModel: ExpensesViewModel
+) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Welcome to: Data Entry Screen!",
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        DataEntryField(
+            labelText = "Name:",
+            value = dataEntryUiState.name,
+            onValueChange = { dataEntryViewModel.updateNameFieldState(it) }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        DataEntryField(
+            labelText = "Amount:",
+            value = dataEntryUiState.amount,
+            onValueChange = { dataEntryViewModel.updateAmountFieldState(it) }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        DataEntryField(
+            labelText = "Description:",
+            value = dataEntryUiState.description,
+            onValueChange = { dataEntryViewModel.updateDescriptionFieldState(it) }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                expensesViewModel.addExpense(
+                    name = dataEntryUiState.name,
+                    amount = validateAmountEntry(dataEntryUiState.amount),
+                    description = dataEntryUiState.description
+                )
+                dataEntryViewModel.resetAllFields()
+            }
+        ) {
+            Text("Submit")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = { navController.navigate(AppScreens.HOME_SCREEN) }
+        ) {
+            Text("Go back")
+        }
+    }
+}

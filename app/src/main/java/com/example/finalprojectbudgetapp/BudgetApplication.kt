@@ -1,0 +1,62 @@
+package com.example.finalprojectbudgetapp
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.composable
+import com.example.finalprojectbudgetapp.data.Expense
+import com.example.finalprojectbudgetapp.data.ExpensesViewModel
+import com.example.finalprojectbudgetapp.ui.screens.DataEntryScreen
+import com.example.finalprojectbudgetapp.ui.screens.DataEntryViewModel
+import com.example.finalprojectbudgetapp.ui.screens.DataListScreen
+import com.example.finalprojectbudgetapp.ui.screens.EntryDetailsScreen
+import com.example.finalprojectbudgetapp.ui.screens.HomeScreen
+
+object AppScreens {
+    val HOME_SCREEN = "Home Screen"
+    val DATA_ENTRY_SCREEN = "Data Entry Screen"
+    val DATA_LIST_SCREEN = "Data List Screen"
+    /* WIP */
+    val ENTRY_DETAILS_SCREEN = "Entry Details Screen"
+}
+
+@Composable
+fun BudgetApp() {
+    val navController = rememberNavController()
+
+    val dataEntryViewModel: DataEntryViewModel = viewModel()
+    val dataEntryUiState by dataEntryViewModel.uiState.collectAsState()
+
+    val expensesViewModel: ExpensesViewModel = viewModel()
+    val expenses by expensesViewModel.expenses.collectAsState()
+
+    NavHost(
+        navController = navController,
+        startDestination = AppScreens.HOME_SCREEN
+    ) {
+        composable(route = AppScreens.HOME_SCREEN) {
+            HomeScreen(
+                navController,
+                expenses
+            )
+        }
+        composable(route = AppScreens.DATA_ENTRY_SCREEN) {
+            DataEntryScreen(
+                navController,
+                dataEntryViewModel,
+                dataEntryUiState,
+                expensesViewModel
+            )
+        }
+        composable(route = AppScreens.DATA_LIST_SCREEN) {
+            DataListScreen(
+                navController,
+                expensesViewModel,
+                expenses
+            )
+        }
+    }
+}
