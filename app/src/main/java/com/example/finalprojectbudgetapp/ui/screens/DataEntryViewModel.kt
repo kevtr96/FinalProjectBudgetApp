@@ -41,11 +41,6 @@ class DataEntryViewModel: ViewModel() {
         }
     }
 
-    /**
-     * TODO:
-     * update functions for day, month, year fields
-     */
-
     fun updateDateFieldState(entry: String) {
         _uiState.update { currentState ->
             currentState.copy(

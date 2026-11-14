@@ -16,6 +16,7 @@ import com.example.finalprojectbudgetapp.ui.screens.DataListScreen
 import com.example.finalprojectbudgetapp.ui.screens.DataListViewModel
 import com.example.finalprojectbudgetapp.ui.screens.EntryDetailsScreen
 import com.example.finalprojectbudgetapp.ui.screens.HomeScreen
+import com.example.finalprojectbudgetapp.ui.screens.HomeScreenViewModel
 
 object AppScreens {
     val HOME_SCREEN = "Home Screen"
@@ -29,6 +30,9 @@ object AppScreens {
 @Composable
 fun BudgetApp() {
     val navController = rememberNavController()
+
+    val homeScreenViewModel: HomeScreenViewModel = viewModel()
+    val homeScreenUiState by homeScreenViewModel.uiState.collectAsState()
 
     val dataEntryViewModel: DataEntryViewModel = viewModel()
     val dataEntryUiState by dataEntryViewModel.uiState.collectAsState()
@@ -46,6 +50,9 @@ fun BudgetApp() {
         composable(route = AppScreens.HOME_SCREEN) {
             HomeScreen(
                 navController,
+                homeScreenViewModel,
+                homeScreenUiState,
+                expensesViewModel,
                 expenses
             )
         }
