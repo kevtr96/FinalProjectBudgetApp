@@ -84,13 +84,21 @@ fun DataEntryScreen(
                 expensesViewModel.addExpense(
                     name = dataEntryUiState.name,
                     amount = validateAmountEntry(dataEntryUiState.amount),
-                    description = dataEntryUiState.description
+                    description = dataEntryUiState.description,
+                    day = 0, // WIP
+                    month = 0, // WIP
+                    year = 0 // WIP
                 )
                 dataEntryViewModel.resetAllFields()
             }
         ) {
             Text("Submit")
         }
+
+        /**
+         * TODO:
+         * Field for date, use a split function to parse the day, month, year
+         * */
 
         Spacer(modifier = Modifier.height(16.dp))
 

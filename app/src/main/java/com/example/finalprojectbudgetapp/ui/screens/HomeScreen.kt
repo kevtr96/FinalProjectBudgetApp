@@ -49,6 +49,12 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        /**
+         * TODO:
+         * Implement functionality to display the total for the current month
+         * Research date time functionalities to get current date
+         */
+
         Card(
             border = BorderStroke(
                 width = 2.dp,

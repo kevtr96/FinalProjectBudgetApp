@@ -26,7 +26,10 @@ data class Expense(
     val id: Int = 0,
     val name: String,
     val amount: Int?,
-    val description: String
+    val description: String,
+    val day: Int,
+    val month: Int,
+    val year: Int
 )
 
 @Dao
@@ -99,13 +102,16 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun addExpense(name: String, amount: Int?, description: String) {
+    fun addExpense(name: String, amount: Int?, description: String, day: Int, month: Int, year: Int) {
         viewModelScope.launch {
             repository.insert(
                 Expense(
                     name = name,
                     amount = amount,
-                    description = description
+                    description = description,
+                    day = day,
+                    month = month,
+                    year = year
                 )
             )
         }

@@ -9,7 +9,10 @@ import kotlinx.coroutines.flow.update
 data class DataEntryUiState(
     var name: String = "",
     var amount: String = "",
-    var description: String = ""
+    var description: String = "",
+    var day: String = "",
+    var month: String = "",
+    var year: String = ""
 )
 
 class DataEntryViewModel: ViewModel() {
@@ -40,12 +43,20 @@ class DataEntryViewModel: ViewModel() {
         }
     }
 
+    /**
+     * TODO:
+     * update functions for day, month, year fields
+     */
+
     fun resetAllFields() {
         _uiState.update { currentState ->
             currentState.copy(
                 name = "",
                 amount = "",
-                description = ""
+                description = "",
+                day = "",
+                month = "",
+                year = ""
             )
         }
     }

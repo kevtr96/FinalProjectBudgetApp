@@ -52,15 +52,15 @@ fun ExpenseCard(
     ) {
         Text(
             text = "Name: " + expense.name,
-            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
+            modifier = Modifier.padding(start = 8.dp, end = 8.dp)
         )
         Text(
             text = "Amount: " + centsToDollars(expense.amount),
-            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
+            modifier = Modifier.padding(start = 8.dp, end = 8.dp)
         )
         Text(
             text = "Description: " + expense.description,
-            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
+            modifier = Modifier.padding(start = 8.dp, end = 8.dp)
         )
     }
 }
@@ -81,6 +81,12 @@ fun DataListScreen(
         )
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        /**
+         * TODO:
+         * Month and Year filter and implement functionality for a query like
+         * SELECT * FROM expenses WHERE month == :month AND year == :year ORDER BY day DESC
+         */
 
         Card (
             border = BorderStroke(
