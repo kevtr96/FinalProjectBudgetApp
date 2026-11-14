@@ -19,11 +19,6 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,17 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.Expense
-import com.example.finalprojectbudgetapp.data.ExpensesViewModel
-import java.text.NumberFormat
-import java.util.Calendar
-
-fun TotalExpenses(expenses: List<Expense>): String {
-    var total = 0.0
-    for (expense in expenses) {
-        total += expense.amount!! / 100.0
-    }
-    return NumberFormat.getCurrencyInstance().format(total)
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,34 +34,31 @@ fun DropDownMenu(
     homeScreenViewModel: HomeScreenViewModel,
     homeScreenUiState: HomeScreenUiState
 ) {
-    val options = listOf("This month", "Year to date", "All time")
-    var expanded by remember { mutableStateOf(false) }
-
     ExposedDropdownMenuBox(
-        expanded = expanded,
-        onExpandedChange = { expanded = it }
+        expanded = homeScreenUiState.expanded,
+        onExpandedChange = { homeScreenViewModel.expand(it) }
     ) {
         OutlinedTextField(
         value = homeScreenUiState.selected,
         onValueChange = {},
         readOnly = true,
         label = { Text("Filter") },
-        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = homeScreenUiState.expanded) },
         modifier = Modifier
             .menuAnchor()
             .size(width = 264.dp, height = 58.dp)
         )
 
         ExposedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
+            expanded = homeScreenUiState.expanded,
+            onDismissRequest = { homeScreenViewModel.expand(false) }
         ) {
-            options.forEach { option ->
+            Filters.asList().forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option) },
                     onClick = {
                         homeScreenViewModel.selectFilter(option)
-                        expanded = false
+                        homeScreenViewModel.expand(false)
                     }
                 )
             }
@@ -90,7 +71,8 @@ fun HomeScreen(
     navController: NavController,
     homeScreenViewModel: HomeScreenViewModel,
     homeScreenUiState: HomeScreenUiState,
-    expensesViewModel: ExpensesViewModel,
+    monthExpenses: List<Expense>,
+    ytdExpenses: List<Expense>,
     allExpenses: List<Expense>
 ) {
     Column(
@@ -117,25 +99,8 @@ fun HomeScreen(
                 contentAlignment = Alignment.Center
             ) {
 
-                var expenditure = ""
-                val cal = Calendar.getInstance()
-                val currentMonth = cal.get(Calendar.MONTH) + 1
-                val currentYear = cal.get(Calendar.YEAR) % 100
-
-                if (homeScreenUiState.selected == "This month") {
-                    expensesViewModel.thisMonth(currentMonth, currentYear)
-                    val expenses by expensesViewModel.expensesThisMonth.collectAsState()
-                    expenditure = TotalExpenses(expenses)
-                } else if (homeScreenUiState.selected == "Year to date") {
-                    expensesViewModel.yearToDate(currentYear)
-                    val expenses by expensesViewModel.expensesYearToDate.collectAsState()
-                    expenditure = TotalExpenses(expenses)
-                }  else if (homeScreenUiState.selected == "All time") {
-                    expenditure = TotalExpenses(allExpenses)
-                }
-
                 Text(
-                    text = "Total Expenditure: " + expenditure,
+                    text = "Total Expenditure: " + homeScreenViewModel.getTotal(monthExpenses, ytdExpenses, allExpenses),
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .padding(all = 4.dp)
