@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 data class DataEntryUiState(
+    var error: Boolean = false,
     var name: String = "",
     var amount: String = "",
     var description: String = "",
@@ -52,6 +53,14 @@ class DataEntryViewModel: ViewModel() {
         _uiState.update { currentState ->
             currentState.copy(
                 date = entry
+            )
+        }
+    }
+
+    fun updateErrorStatus(status: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                error = status
             )
         }
     }

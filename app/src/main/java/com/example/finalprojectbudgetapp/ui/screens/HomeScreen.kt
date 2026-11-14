@@ -78,11 +78,6 @@ fun HomeScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "Welcome to: Home Screen!",
-            textAlign = TextAlign.Center
-        )
-
         Spacer(modifier = Modifier.height(16.dp))
 
         Card(
@@ -98,7 +93,7 @@ fun HomeScreen(
             ) {
 
                 Text(
-                    text = "Total Expenditure: " + homeScreenViewModel.getTotal(monthExpenses, ytdExpenses, allExpenses),
+                    text = "Total Expenses: " + homeScreenViewModel.getTotal(monthExpenses, ytdExpenses, allExpenses),
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .padding(all = 4.dp)

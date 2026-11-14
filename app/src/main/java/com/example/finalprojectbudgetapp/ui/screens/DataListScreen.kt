@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,6 +31,7 @@ import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.Expense
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.theme.CardBorderColor
+import com.example.finalprojectbudgetapp.ui.theme.EnterMonthAndYearTextColor
 
 @Composable
 fun DataEntryFieldSmall(
@@ -93,11 +95,6 @@ fun DataListScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "Welcome to: Data List Screen!",
-            textAlign = TextAlign.Center
-        )
-
         Spacer(modifier = Modifier.height(16.dp))
 
         Card (
@@ -144,13 +141,23 @@ fun DataListScreen(
             ),
             modifier = Modifier.size(width = 300.dp, height = 400.dp)
         ) {
-            LazyColumn() {
-                items(expenses) { expense ->
-                    ExpenseCard(
-                        expense,
-                        navController
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
+            if (dataListUiState.month == "" || dataListUiState.year == "") {
+                Text(
+                    text = "Enter a month and year to see results!",
+                    textAlign = TextAlign.Center,
+                    fontStyle = FontStyle.Italic,
+                    color = EnterMonthAndYearTextColor,
+                    modifier = Modifier.padding(all = 8.dp)
+                )
+            } else {
+                LazyColumn() {
+                    items(expenses) { expense ->
+                        ExpenseCard(
+                            expense,
+                            navController
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                    }
                 }
             }
         }

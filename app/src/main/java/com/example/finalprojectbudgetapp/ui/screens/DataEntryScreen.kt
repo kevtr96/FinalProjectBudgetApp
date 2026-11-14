@@ -10,11 +10,29 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
+import com.example.finalprojectbudgetapp.ui.theme.ErrorTextColor
+
+@Composable
+fun ErrorMessage(isVisible: Boolean) {
+    var textAlpha = 0.0f
+    if (isVisible == true) {
+        textAlpha = 1.0f
+    }
+    Text(
+        text = "Please ensure all fields are valid!",
+        textAlign = TextAlign.Center,
+        fontStyle = FontStyle.Italic,
+        color = ErrorTextColor,
+        modifier = Modifier.alpha(textAlpha)
+    )
+}
 
 @Composable
 fun DataEntryField(
@@ -41,10 +59,7 @@ fun DataEntryScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "Welcome to: Data Entry Screen!",
-            textAlign = TextAlign.Center
-        )
+        ErrorMessage(isVisible = dataEntryUiState.error)
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -82,18 +97,25 @@ fun DataEntryScreen(
 
         Button(
             onClick = {
-                val dateProcessed = dataEntryUiState.date.split("-")
-
-                expensesViewModel.addExpense(
-                    name = dataEntryUiState.name,
-                    amount = dataEntryUiState.amountValidated(),
-                    description = dataEntryUiState.description,
-                    day = dateProcessed[1].toIntOrNull(),
-                    month = dateProcessed[0].toIntOrNull(),
-                    year = dateProcessed[2].toIntOrNull()
-                )
-
-                dataEntryViewModel.resetAllFields()
+                if (
+                    dataEntryUiState.name == "" ||
+                    dataEntryUiState.date == "" ||
+                    dataEntryUiState.amount == ""
+                ) {
+                    dataEntryViewModel.updateErrorStatus(true)
+                } else {
+                    val dateProcessed = dataEntryUiState.date.split("-")
+                    expensesViewModel.addExpense(
+                        name = dataEntryUiState.name,
+                        amount = dataEntryUiState.amountValidated(),
+                        description = dataEntryUiState.description,
+                        day = dateProcessed[1].toIntOrNull(),
+                        month = dateProcessed[0].toIntOrNull(),
+                        year = dateProcessed[2].toIntOrNull()
+                    )
+                    dataEntryViewModel.updateErrorStatus(false)
+                    dataEntryViewModel.resetAllFields()
+                }
             }
         ) {
             Text("Submit")
@@ -102,7 +124,10 @@ fun DataEntryScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = { navController.navigate(AppScreens.HOME_SCREEN) }
+            onClick = {
+                navController.navigate(AppScreens.HOME_SCREEN)
+                dataEntryViewModel.updateErrorStatus(false)
+            }
         ) {
             Text("Go back")
         }

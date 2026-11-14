@@ -20,7 +20,7 @@ object Filters {
 
 data class HomeScreenUiState(
     var expanded: Boolean = false,
-    var selected: String = Filters.MONTH
+    var selected: String = Filters.MONTH,
 )
 
 class HomeScreenViewModel: ViewModel() {
