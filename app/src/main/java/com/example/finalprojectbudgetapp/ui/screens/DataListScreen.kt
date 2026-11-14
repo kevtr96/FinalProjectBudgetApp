@@ -61,7 +61,6 @@ fun DataEntryFieldSmall(
 fun ExpenseCard(
     expense: Expense,
     navController: NavController,
-    expensesViewModel: ExpensesViewModel
 ) {
     Card (
         border = BorderStroke(
@@ -69,7 +68,6 @@ fun ExpenseCard(
             color = Color.Gray
         ),
         onClick = {
-            /*expensesViewModel.deleteExpense(expense)*/
             navController.navigate(AppScreens.entryDetails(expense.id))
         },
         modifier = Modifier
@@ -161,8 +159,7 @@ fun DataListScreen(
                 items(expenses) { expense ->
                     ExpenseCard(
                         expense,
-                        navController,
-                        expensesViewModel
+                        navController
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                 }

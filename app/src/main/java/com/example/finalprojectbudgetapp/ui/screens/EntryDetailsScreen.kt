@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -25,11 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
-
-/**
- * Notes:
- * Review 'Navigation_Part2.pptx' and figure out how to implement this screen!
- */
 
 @Composable
 fun EntryDetailsScreen(
@@ -51,83 +44,81 @@ fun EntryDetailsScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        LazyColumn() {
-            items(expense) { e ->
-                Card(
-                    border = BorderStroke(
-                        width = 2.dp,
-                        color = Color.Gray
-                    ),
+        expense?.let { e ->
+            Card(
+                border = BorderStroke(
+                    width = 2.dp,
+                    color = Color.Gray
+                ),
+                modifier = Modifier.size(width = 300.dp, height = 400.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            ) {
+                Box(
                     modifier = Modifier.size(width = 300.dp, height = 400.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box (
-                        modifier = Modifier.size(width = 300.dp, height = 400.dp),
-                        contentAlignment = Alignment.Center
+                    Column(
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Column(
-                            verticalArrangement = Arrangement.Center,
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
 
-                            Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                            Text(
-                                text = "Name: " + e.name,
-                                modifier = Modifier.padding(
-                                    start = 4.dp,
-                                    end = 4.dp,
-                                    top = 2.dp,
-                                    bottom = 2.dp
-                                )
+                        Text(
+                            text = "Name: " + e.name,
+                            modifier = Modifier.padding(
+                                start = 4.dp,
+                                end = 4.dp,
+                                top = 2.dp,
+                                bottom = 2.dp
                             )
+                        )
 
-                            Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                            Text(
-                                text = "Amount: " + centsToDollars(e.amount),
-                                modifier = Modifier.padding(
-                                    start = 4.dp,
-                                    end = 4.dp,
-                                    top = 2.dp,
-                                    bottom = 2.dp
-                                )
+                        Text(
+                            text = "Amount: " + centsToDollars(e.amount),
+                            modifier = Modifier.padding(
+                                start = 4.dp,
+                                end = 4.dp,
+                                top = 2.dp,
+                                bottom = 2.dp
                             )
+                        )
 
-                            Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                            Text(
-                                text = "Date: " + e.month + "-" + e.day + "-" + e.year,
-                                modifier = Modifier.padding(
-                                    start = 4.dp,
-                                    end = 4.dp,
-                                    top = 2.dp,
-                                    bottom = 2.dp
-                                )
+                        Text(
+                            text = "Date: " + e.month + "-" + e.day + "-" + e.year,
+                            modifier = Modifier.padding(
+                                start = 4.dp,
+                                end = 4.dp,
+                                top = 2.dp,
+                                bottom = 2.dp
                             )
+                        )
 
-                            Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                            Text(
-                                text = "Description: " + e.description,
-                                modifier = Modifier.padding(
-                                    start = 4.dp,
-                                    end = 4.dp,
-                                    top = 2.dp,
-                                    bottom = 2.dp
-                                )
+                        Text(
+                            text = "Description: " + e.description,
+                            modifier = Modifier.padding(
+                                start = 4.dp,
+                                end = 4.dp,
+                                top = 2.dp,
+                                bottom = 2.dp
                             )
+                        )
 
-                            Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                            Button(
-                                onClick = {
-                                    navController.navigate(AppScreens.DATA_LIST_SCREEN)
-                                    expensesViewModel.deleteExpense(e)
-                                }
-                            ) {
-                                Text("Delete entry")
+                        Button(
+                            onClick = {
+                                navController.navigate(AppScreens.DATA_LIST_SCREEN)
+                                expensesViewModel.deleteExpense(e)
                             }
+                        ) {
+                            Text("Delete entry")
                         }
                     }
                 }
