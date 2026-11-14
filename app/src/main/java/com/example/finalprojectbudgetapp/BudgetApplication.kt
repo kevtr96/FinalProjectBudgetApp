@@ -55,7 +55,7 @@ fun BudgetApp() {
             DataListScreen(
                 navController,
                 expensesViewModel,
-                expenses
+                //expenses
             )
         }
     }

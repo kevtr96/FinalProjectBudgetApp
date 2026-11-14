@@ -14,6 +14,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -69,8 +71,9 @@ fun ExpenseCard(
 fun DataListScreen(
     navController: NavController,
     expensesViewModel: ExpensesViewModel,
-    expenses: List<Expense>,
+    //expenses: List<Expense>,
 ) {
+
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -87,6 +90,8 @@ fun DataListScreen(
          * Month and Year filter and implement functionality for a query like
          * SELECT * FROM expenses WHERE month == :month AND year == :year ORDER BY day DESC
          */
+        expensesViewModel.filterExpenses(10, 26)
+        val expenses by expensesViewModel.expensesFiltered.collectAsState()
 
         Card (
             border = BorderStroke(

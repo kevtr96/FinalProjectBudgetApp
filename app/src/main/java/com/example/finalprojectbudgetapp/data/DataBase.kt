@@ -15,8 +15,10 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -27,15 +29,18 @@ data class Expense(
     val name: String,
     val amount: Int?,
     val description: String,
-    val day: Int,
-    val month: Int,
-    val year: Int
+    val day: Int?,
+    val month: Int?,
+    val year: Int?
 )
 
 @Dao
 interface ExpensesDao {
     @Query("SELECT * FROM Expenses")
     fun getAllExpenses(): Flow<List<Expense>>
+
+    @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year ORDER BY day DESC")
+    suspend fun filterExpenses(month: Int, year: Int): List<Expense>
 
     @Query("DELETE FROM Expenses WHERE id = (SELECT MAX(id) FROM Expenses)")
     suspend fun deleteLastExpense()
@@ -65,6 +70,10 @@ fun createDatabase(context: Context): ExpensesDatabase {
 class ExpensesRepository(private val expensesDao: ExpensesDao) {
     val allExpenses: Flow<List<Expense>> = expensesDao.getAllExpenses()
 
+    suspend fun filter(month: Int, year: Int): List<Expense> {
+        return expensesDao.filterExpenses(month, year)
+    }
+
     suspend fun deleteLast() {
         expensesDao.deleteLastExpense()
     }
@@ -90,6 +99,18 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
             initialValue = emptyList()
         )
 
+    // Used to get the query
+    val _expensesFiltered = MutableStateFlow<List<Expense>>(emptyList())
+    // Used to access the query from app
+    val expensesFiltered: StateFlow<List<Expense>> = _expensesFiltered.asStateFlow()
+
+    // Used to pass the args to query from app
+    fun filterExpenses(month: Int, year: Int) {
+        viewModelScope.launch {
+            _expensesFiltered.value = repository.filter(month, year)
+        }
+    }
+
     fun deleteExpense() {
         viewModelScope.launch {
             repository.deleteLast()
@@ -102,7 +123,14 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun addExpense(name: String, amount: Int?, description: String, day: Int, month: Int, year: Int) {
+    fun addExpense(
+        name: String,
+        amount: Int?,
+        description: String,
+        day: Int?,
+        month: Int?,
+        year: Int?
+    ) {
         viewModelScope.launch {
             repository.insert(
                 Expense(

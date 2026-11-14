@@ -10,9 +10,7 @@ data class DataEntryUiState(
     var name: String = "",
     var amount: String = "",
     var description: String = "",
-    var day: String = "",
-    var month: String = "",
-    var year: String = ""
+    var date: String = ""
 )
 
 class DataEntryViewModel: ViewModel() {
@@ -48,15 +46,21 @@ class DataEntryViewModel: ViewModel() {
      * update functions for day, month, year fields
      */
 
+    fun updateDateFieldState(entry: String) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                date = entry
+            )
+        }
+    }
+
     fun resetAllFields() {
         _uiState.update { currentState ->
             currentState.copy(
                 name = "",
                 amount = "",
                 description = "",
-                day = "",
-                month = "",
-                year = ""
+                date = ""
             )
         }
     }

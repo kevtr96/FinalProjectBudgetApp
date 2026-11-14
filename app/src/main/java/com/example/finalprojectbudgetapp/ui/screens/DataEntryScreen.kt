@@ -79,26 +79,37 @@ fun DataEntryScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        /**
+         * TODO:
+         * Field for date, use a split function to parse the day, month, year
+         * */
+
+        DataEntryField(
+            labelText = "Date: (mm-dd-yy)",
+            value = dataEntryUiState.date,
+            onValueChange = { dataEntryViewModel.updateDateFieldState(it) }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         Button(
             onClick = {
+                val dateProcessed = dataEntryUiState.date.split("-")
+
                 expensesViewModel.addExpense(
                     name = dataEntryUiState.name,
                     amount = validateAmountEntry(dataEntryUiState.amount),
                     description = dataEntryUiState.description,
-                    day = 0, // WIP
-                    month = 0, // WIP
-                    year = 0 // WIP
+                    day = dateProcessed[1].toIntOrNull(), // WIP
+                    month = dateProcessed[0].toIntOrNull(), // WIP
+                    year = dateProcessed[2].toIntOrNull() // WIP
                 )
+
                 dataEntryViewModel.resetAllFields()
             }
         ) {
             Text("Submit")
         }
-
-        /**
-         * TODO:
-         * Field for date, use a split function to parse the day, month, year
-         * */
 
         Spacer(modifier = Modifier.height(16.dp))
 
