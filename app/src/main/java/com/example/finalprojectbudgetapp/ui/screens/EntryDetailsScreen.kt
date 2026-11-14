@@ -10,19 +10,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
+import com.example.finalprojectbudgetapp.ui.theme.CardBorderColor
 
 @Composable
 fun EntryDetailsScreen(
@@ -48,10 +47,9 @@ fun EntryDetailsScreen(
             Card(
                 border = BorderStroke(
                     width = 2.dp,
-                    color = Color.Gray
+                    color = CardBorderColor
                 ),
-                modifier = Modifier.size(width = 300.dp, height = 400.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                modifier = Modifier.size(width = 300.dp, height = 400.dp)
             ) {
                 Box(
                     modifier = Modifier.size(width = 300.dp, height = 400.dp),

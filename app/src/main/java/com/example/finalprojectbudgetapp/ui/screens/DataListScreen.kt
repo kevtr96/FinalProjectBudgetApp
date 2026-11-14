@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -22,7 +21,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -31,6 +29,7 @@ import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.Expense
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
+import com.example.finalprojectbudgetapp.ui.theme.CardBorderColor
 
 @Composable
 fun DataEntryFieldSmall(
@@ -58,15 +57,14 @@ fun ExpenseCard(
     Card (
         border = BorderStroke(
             width = 2.dp,
-            color = Color.Gray
+            color = CardBorderColor
         ),
         onClick = {
             navController.navigate(AppScreens.entryDetails(expense.id))
         },
         modifier = Modifier
             .padding(all = 4.dp)
-            .size(width = 296.dp, height = 80.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            .size(width = 296.dp, height = 80.dp)
     ) {
         Text(
             text = "Name: " + expense.name,
@@ -105,10 +103,9 @@ fun DataListScreen(
         Card (
             border = BorderStroke(
                 width = 2.dp,
-                color = Color.Gray
+                color = CardBorderColor
             ),
-            modifier = Modifier.size(width = 300.dp, height = 58.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            modifier = Modifier.size(width = 300.dp, height = 58.dp)
         ) {
             Box(
                 modifier = Modifier.size(width = 300.dp, height = 58.dp),
@@ -143,10 +140,9 @@ fun DataListScreen(
         Card (
             border = BorderStroke(
                 width = 2.dp,
-                color = Color.Gray
+                color = CardBorderColor
             ),
-            modifier = Modifier.size(width = 300.dp, height = 400.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+            modifier = Modifier.size(width = 300.dp, height = 400.dp)
         ) {
             LazyColumn() {
                 items(expenses) { expense ->
