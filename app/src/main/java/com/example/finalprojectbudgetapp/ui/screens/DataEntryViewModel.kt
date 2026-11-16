@@ -7,7 +7,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 data class DataEntryUiState(
-    var error: Boolean = false,
+    var isVisible: Boolean = false,
+    var isError: Boolean = false,
     var name: String = "",
     var amount: String = "",
     var description: String = "",
@@ -57,10 +58,18 @@ class DataEntryViewModel: ViewModel() {
         }
     }
 
+    fun updateVisibilityStatus(status: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                isVisible = status
+            )
+        }
+    }
+
     fun updateErrorStatus(status: Boolean) {
         _uiState.update { currentState ->
             currentState.copy(
-                error = status
+                isError = status
             )
         }
     }

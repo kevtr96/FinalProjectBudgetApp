@@ -20,10 +20,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
+import com.example.finalprojectbudgetapp.auth.AuthViewModel
 import com.example.finalprojectbudgetapp.data.Expense
 import com.example.finalprojectbudgetapp.ui.theme.CardBorderColor
 
@@ -68,6 +70,7 @@ fun DropDownMenu(
 @Composable
 fun HomeScreen(
     navController: NavController,
+    authViewModel: AuthViewModel,
     homeScreenViewModel: HomeScreenViewModel,
     homeScreenUiState: HomeScreenUiState,
     monthExpenses: List<Expense>,
@@ -78,6 +81,12 @@ fun HomeScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text(
+            text = "Welcome ${authViewModel.user?.email}!",
+            textAlign = TextAlign.Center,
+            fontStyle = FontStyle.Italic
+        )
+
         Spacer(modifier = Modifier.height(16.dp))
 
         Card(
@@ -122,6 +131,17 @@ fun HomeScreen(
             onClick = { navController.navigate(AppScreens.DATA_LIST_SCREEN) }
         ) {
             Text("Go to Data List")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                authViewModel.signOut()
+                navController.navigate(AppScreens.AUTH_FLOW)
+            }
+        ) {
+            Text("Sign out")
         }
     }
 }

@@ -18,20 +18,31 @@ import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.theme.ErrorTextColor
+import com.example.finalprojectbudgetapp.ui.theme.PrimaryColor
 
 @Composable
-fun ErrorMessage(isVisible: Boolean) {
+fun SubmittalMessage(isVisible: Boolean, isError: Boolean) {
     var textAlpha = 0.0f
     if (isVisible == true) {
         textAlpha = 1.0f
     }
-    Text(
-        text = "Please ensure all fields are valid!",
-        textAlign = TextAlign.Center,
-        fontStyle = FontStyle.Italic,
-        color = ErrorTextColor,
-        modifier = Modifier.alpha(textAlpha)
-    )
+    if (isError == true) {
+        Text(
+            text = "Please ensure all fields are valid!",
+            textAlign = TextAlign.Center,
+            fontStyle = FontStyle.Italic,
+            color = ErrorTextColor,
+            modifier = Modifier.alpha(textAlpha)
+        )
+    } else {
+        Text(
+            text = "Entry successfully submitted!",
+            textAlign = TextAlign.Center,
+            fontStyle = FontStyle.Italic,
+            color = PrimaryColor,
+            modifier = Modifier.alpha(textAlpha)
+        )
+    }
 }
 
 @Composable
@@ -59,7 +70,10 @@ fun DataEntryScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        ErrorMessage(isVisible = dataEntryUiState.error)
+        SubmittalMessage(
+            isVisible = dataEntryUiState.isVisible,
+            isError = dataEntryUiState.isError
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -103,6 +117,7 @@ fun DataEntryScreen(
                     dataEntryUiState.amount == ""
                 ) {
                     dataEntryViewModel.updateErrorStatus(true)
+                    dataEntryViewModel.updateVisibilityStatus(true)
                 } else {
                     val dateProcessed = dataEntryUiState.date.split("-")
                     expensesViewModel.addExpense(
@@ -114,6 +129,7 @@ fun DataEntryScreen(
                         year = dateProcessed[2].toIntOrNull()
                     )
                     dataEntryViewModel.updateErrorStatus(false)
+                    dataEntryViewModel.updateVisibilityStatus(true)
                     dataEntryViewModel.resetAllFields()
                 }
             }
@@ -126,6 +142,7 @@ fun DataEntryScreen(
         Button(
             onClick = {
                 navController.navigate(AppScreens.HOME_SCREEN)
+                dataEntryViewModel.updateVisibilityStatus(false)
                 dataEntryViewModel.updateErrorStatus(false)
             }
         ) {

@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FinalProjectBudgetApp"
+rootProject.name = "FinalProjectBudgetAppClassVersion"
 include(":app")
