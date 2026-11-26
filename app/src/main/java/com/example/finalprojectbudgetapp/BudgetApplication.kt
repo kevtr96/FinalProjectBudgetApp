@@ -20,13 +20,11 @@ import com.example.finalprojectbudgetapp.ui.screens.DataListViewModel
 import com.example.finalprojectbudgetapp.ui.screens.EntryDetailsScreen
 import com.example.finalprojectbudgetapp.ui.screens.HomeScreen
 import com.example.finalprojectbudgetapp.ui.screens.HomeScreenViewModel
-import com.example.finalprojectbudgetapp.ui.screens.SignUpScreen
 
 object AppScreens {
     val AUTH_FLOW = "Auth Flow"
     val MAIN_FLOW = "Main Flow"
     val AUTH_SCREEN = "Auth Screen"
-    val SIGNUP_SCREEN = "Signup Screen"
     val HOME_SCREEN = "Home Screen"
     val DATA_ENTRY_SCREEN = "Data Entry Screen"
     val DATA_LIST_SCREEN = "Data List Screen"
@@ -66,13 +64,6 @@ fun BudgetApp() {
         ) {
             composable(route = AppScreens.AUTH_SCREEN) {
                 AuthScreen(
-                    navController,
-                    authViewModel,
-                    authScreenUiState
-                )
-            }
-            composable(route = AppScreens.SIGNUP_SCREEN) {
-                SignUpScreen(
                     navController,
                     authViewModel,
                     authScreenUiState
