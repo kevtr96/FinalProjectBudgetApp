@@ -31,7 +31,6 @@ object AppScreens {
     val DATA_ENTRY_SCREEN = "Data Entry Screen"
     val DATA_LIST_SCREEN = "Data List Screen"
     val ENTRY_DETAILS_SCREEN = "EntryDetails/{expenseId}"
-
     fun entryDetails(id: Int) = "EntryDetails/$id"
 }
 
@@ -52,9 +51,6 @@ fun BudgetApp() {
     val dataListUiState by dataListViewModel.uiState.collectAsState()
 
     val expensesViewModel: ExpensesViewModel = viewModel()
-    val allExpenses by expensesViewModel.expenses.collectAsState()
-    val monthExpenses by expensesViewModel.thisMonth.collectAsState()
-    val ytdExpenses by expensesViewModel.yearToDate.collectAsState()
 
     NavHost(
         navController = navController,
@@ -90,10 +86,7 @@ fun BudgetApp() {
                     authViewModel,
                     homeScreenViewModel,
                     homeScreenUiState,
-                    expensesViewModel,
-                    monthExpenses,
-                    ytdExpenses,
-                    allExpenses
+                    expensesViewModel
                 )
             }
             composable(route = AppScreens.DATA_ENTRY_SCREEN) {

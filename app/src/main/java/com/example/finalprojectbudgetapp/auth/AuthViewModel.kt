@@ -21,14 +21,15 @@ data class AuthScreenUiState(
     val isVisibleAuth: Boolean = false,
     val isErrorSignUp: Boolean = false,
     val isVisibleSignUp: Boolean = false
-    //var resultMessage: String = "No result" // debug
 )
 
 class AuthViewModel: ViewModel() {
     private val _uiState = MutableStateFlow(AuthScreenUiState())
     val uiState: StateFlow<AuthScreenUiState> = _uiState.asStateFlow()
+
     val auth = FirebaseAuth.getInstance()
     var user = auth.currentUser
+
 
     fun signIn(
         email: String,
@@ -40,11 +41,9 @@ class AuthViewModel: ViewModel() {
             .addOnSuccessListener {
                 user = auth.currentUser
                 onSuccess()
-                //updateResultMessageState("Sign in success.") // debug
             }
             .addOnFailureListener {
                 onFail()
-                //updateResultMessageState("Sign in failed. ${uiState.value.password}") // debug
             }
     }
     fun signUp(
@@ -55,18 +54,16 @@ class AuthViewModel: ViewModel() {
     ) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnSuccessListener {
-                //user = auth.currentUser
                 onSuccess()
-                //updateResultMessageState("Account creation successful.") // debug
             }
             .addOnFailureListener {
                 onFail()
-                //updateResultMessageState("Account creation failed.") // debug
             }
     }
     fun signOut() {
         auth.signOut()
     }
+
 
     fun updateEmailFieldState(entry: String) {
         _uiState.update { currentState ->
@@ -89,9 +86,6 @@ class AuthViewModel: ViewModel() {
             )
         }
     }
-    /*fun clearPasswordFieldState() {
-        uiState.value.password = ""
-    }*/
     fun clearAllFieldStates() {
         _uiState.update { currentState ->
             currentState.copy(
@@ -101,6 +95,7 @@ class AuthViewModel: ViewModel() {
             )
         }
     }
+
 
     fun updateVisibilityTitle1(isVisible: Boolean) {
         _uiState.update { currentState ->
@@ -137,6 +132,7 @@ class AuthViewModel: ViewModel() {
         updateVisibilityMain(true)
     }
 
+
     fun updateVisibilityStatusAuth(status: Boolean) {
         _uiState.update { currentState ->
             currentState.copy(
@@ -164,6 +160,7 @@ class AuthViewModel: ViewModel() {
         updateErrorStatusAuth(true)
     }
 
+
     fun updateVisibilityStatusSignUp(status: Boolean) {
         _uiState.update { currentState ->
             currentState.copy(
@@ -178,7 +175,6 @@ class AuthViewModel: ViewModel() {
             )
         }
     }
-
     fun statusIsSuccessSignUp() {
         updateVisibilityStatusSignUp(true)
         updateErrorStatusSignUp(false)
@@ -191,11 +187,4 @@ class AuthViewModel: ViewModel() {
         updateVisibilityStatusSignUp(true)
         updateErrorStatusSignUp(true)
     }
-    /*fun updateResultMessageState(entry: String) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                resultMessage = entry
-            )
-        }
-    } // debug*/
 }

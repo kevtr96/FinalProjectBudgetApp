@@ -69,11 +69,9 @@ fun SignUpScreen(
             .imePadding()
             .verticalScroll(rememberScrollState())
     ) {
-
-        //Text(authScreenUiState.resultMessage) // debug
         SignUpStatusMessage(
-            authScreenUiState.isVisibleSignUp,
-            authScreenUiState.isErrorSignUp
+             isVisible = authScreenUiState.isVisibleSignUp,
+             isError = authScreenUiState.isErrorSignUp
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -148,9 +146,7 @@ fun SignUpScreen(
 
         Button(
             onClick = {
-                navController.navigate(AppScreens.AUTH_SCREEN) /*{
-                    popUpTo(AppScreens.SIGNUP_SCREEN) { inclusive = true }
-                }*/
+                navController.navigate(AppScreens.AUTH_SCREEN)
                 authViewModel.statusResetSignUp()
                 authViewModel.statusResetAuth()
             }

@@ -1,15 +1,12 @@
 package com.example.finalprojectbudgetapp.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.estimateAnimationDurationMillis
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
@@ -21,12 +18,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -38,8 +33,6 @@ import com.example.finalprojectbudgetapp.auth.AuthScreenUiState
 import com.example.finalprojectbudgetapp.auth.AuthViewModel
 import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.theme.ErrorTextColor
-import com.example.finalprojectbudgetapp.ui.theme.PrimaryColor
-import kotlinx.coroutines.delay
 
 @Composable
 fun PasswordEntryField(
@@ -84,8 +77,7 @@ fun SignInStatusMessage(isVisible: Boolean, isError: Boolean) {
 fun Title() {
     Column(
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        //modifier = Modifier.imePadding()
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = "Simple",
@@ -124,8 +116,7 @@ fun MainContent(
 ) {
     Column(
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        //modifier = Modifier.imePadding()
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = "Welcome, please sign in:",
@@ -189,9 +180,7 @@ fun MainContent(
 
         Button(
             onClick = {
-                navController.navigate(AppScreens.SIGNUP_SCREEN) /*{
-                    popUpTo(AppScreens.AUTH_SCREEN) { inclusive = true }
-                }*/
+                navController.navigate(AppScreens.SIGNUP_SCREEN)
                 authViewModel.statusResetAuth()
                 authViewModel.statusResetSignUp()
             }
@@ -221,7 +210,6 @@ fun AuthScreen(
         ) {
             Title()
         }
-        //Text(authScreenUiState.resultMessage) // debug
 
         SignInStatusMessage(
             authScreenUiState.isVisibleAuth,
