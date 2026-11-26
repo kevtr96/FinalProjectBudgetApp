@@ -155,10 +155,10 @@ fun MainContent(
                         email = authScreenUiState.email,
                         password = authScreenUiState.password,
                         onSuccess = {
+                            expensesViewModel.setUid(authViewModel.user?.uid)
                             navController.navigate(AppScreens.MAIN_FLOW) {
                                 popUpTo(AppScreens.AUTH_FLOW) { inclusive = true }
                             }
-                            expensesViewModel.setUid(authViewModel.user?.uid)
                             authViewModel.statusIsSuccessAuth()
                         },
                         onFail = {

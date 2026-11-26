@@ -53,16 +53,16 @@ data class Expense(
 @Dao
 interface ExpensesDao {
     @Query("SELECT * FROM Expenses WHERE uid = :uid")
-    fun getAllExpenses(uid: String?): Flow<List<Expense>>
+    suspend fun getAllExpenses(uid: String?): List<Expense>
 
     @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year AND uid = :uid ORDER BY day DESC")
     suspend fun filterExpenses(month: Int, year: Int, uid: String?): List<Expense>
 
     @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year AND uid = :uid ORDER BY day DESC")
-    fun thisMonth(month: Int = currentMonth, year: Int = currentYear, uid: String?): Flow<List<Expense>>
+    suspend fun thisMonth(month: Int = currentMonth, year: Int = currentYear, uid: String?): List<Expense>
 
     @Query("SELECT * FROM Expenses WHERE year = :year AND uid = :uid ORDER BY day DESC")
-    fun yearToDate(year: Int = currentYear, uid: String?): Flow<List<Expense>>
+    suspend fun yearToDate(year: Int = currentYear, uid: String?): List<Expense>
 
     @Query ("SELECT * FROM Expenses WHERE id = :id")
     suspend fun getExpense(id: Int): Expense?
@@ -93,9 +93,9 @@ fun createDatabase(context: Context): ExpensesDatabase {
 }
 
 class ExpensesRepository(private val expensesDao: ExpensesDao) {
-    fun allExpenses(uid: String?): Flow<List<Expense>> { return expensesDao.getAllExpenses(uid = uid) }
-    fun thisMonth(uid: String?): Flow<List<Expense>> { return expensesDao.thisMonth(uid = uid) }
-    fun yearToDate(uid: String?): Flow<List<Expense>> { return expensesDao.yearToDate(uid = uid) }
+    suspend fun allExpenses(uid: String?): List<Expense> { return expensesDao.getAllExpenses(uid = uid) }
+    suspend fun thisMonth(uid: String?): List<Expense> { return expensesDao.thisMonth(uid = uid) }
+    suspend fun yearToDate(uid: String?): List<Expense> { return expensesDao.yearToDate(uid = uid) }
 
     suspend fun filter(month: Int, year: Int, uid: String?): List<Expense> {
         return expensesDao.filterExpenses(month, year, uid)
@@ -126,26 +126,50 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
     var userId: String? = null
     fun setUid(uid: String?) { userId = uid }
 
-    val expenses: StateFlow<List<Expense>> = repository.allExpenses(uid = userId)
+    /*val expenses: StateFlow<List<Expense>> = repository.allExpenses(uid = userId)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
-        )
+        )*/
+    val _expenses = MutableStateFlow<List<Expense>>(emptyList())
+    val expenses: StateFlow<List<Expense>> = _expenses.asStateFlow()
+    fun expenses(uid: String?): StateFlow<List<Expense>> {
+        viewModelScope.launch {
+            _expenses.value = repository.allExpenses(uid = uid)
+        }
+        return expenses
+    }
 
-    val thisMonth: StateFlow<List<Expense>> = repository.thisMonth(uid = userId)
+    /*val thisMonth: StateFlow<List<Expense>> = repository.thisMonth(uid = userId)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
-        )
+        )*/
+    val _thisMonth = MutableStateFlow<List<Expense>>(emptyList())
+    val thisMonth: StateFlow<List<Expense>> = _thisMonth.asStateFlow()
+    fun thisMonth(uid: String?): StateFlow<List<Expense>> {
+        viewModelScope.launch {
+            _thisMonth.value = repository.thisMonth(uid = uid)
+        }
+        return thisMonth
+    }
 
-    val yearToDate: StateFlow<List<Expense>> = repository.yearToDate(uid = userId)
+    /*val yearToDate: StateFlow<List<Expense>> = repository.yearToDate(uid = userId)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
-        )
+        )*/
+    val _yearToDate = MutableStateFlow<List<Expense>>(emptyList())
+    val yearToDate: StateFlow<List<Expense>> = _yearToDate.asStateFlow()
+    fun yearToDate(uid: String?): StateFlow<List<Expense>> {
+        viewModelScope.launch {
+            _yearToDate.value = repository.yearToDate(uid = uid)
+        }
+        return yearToDate
+    }
 
     val _expensesFiltered = MutableStateFlow<List<Expense>>(emptyList())
     val expensesFiltered: StateFlow<List<Expense>> = _expensesFiltered.asStateFlow()

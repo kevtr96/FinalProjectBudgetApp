@@ -18,6 +18,8 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
@@ -27,7 +29,9 @@ import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.auth.AuthViewModel
 import com.example.finalprojectbudgetapp.data.Expense
+import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.theme.CardBorderColor
+import kotlin.math.exp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,6 +77,7 @@ fun HomeScreen(
     authViewModel: AuthViewModel,
     homeScreenViewModel: HomeScreenViewModel,
     homeScreenUiState: HomeScreenUiState,
+    expensesViewModel: ExpensesViewModel,
     monthExpenses: List<Expense>,
     ytdExpenses: List<Expense>,
     allExpenses: List<Expense>
@@ -100,9 +105,15 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-
+                val monthExpenses by expensesViewModel.thisMonth(authViewModel.user?.uid).collectAsState()
+                val ytdExpenses by expensesViewModel.yearToDate(authViewModel.user?.uid).collectAsState()
+                val allExpenses by expensesViewModel.expenses(authViewModel.user?.uid).collectAsState()
                 Text(
-                    text = "Total Expenses: " + homeScreenViewModel.getTotal(monthExpenses, ytdExpenses, allExpenses),
+                    text = "Total Expenses: " + homeScreenViewModel.getTotal(
+                        monthExpenses,
+                        ytdExpenses,
+                        allExpenses
+                    ),
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .padding(all = 4.dp)
