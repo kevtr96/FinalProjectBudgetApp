@@ -54,11 +54,7 @@ fun PasswordEntryField(
 }
 
 @Composable
-fun SignInStatusMessage(isVisible: Boolean, isError: Boolean) {
-    var textAlpha = 0.0f
-    if (isVisible == true) {
-        textAlpha = 1.0f
-    }
+fun CombinedSignInStatusMessage(isError: Boolean) {
     if (isError == true) {
         Text(
             text = "Sign in failed, please check your info!",
@@ -66,7 +62,15 @@ fun SignInStatusMessage(isVisible: Boolean, isError: Boolean) {
             fontStyle = FontStyle.Italic,
             color = ErrorTextColor,
             modifier = Modifier
-                .alpha(textAlpha)
+                .padding(start = 38.dp)
+                .fillMaxWidth()
+        )
+    } else {
+        Text(
+            text = "Welcome, please sign in:",
+            textAlign = TextAlign.Left,
+            fontStyle = FontStyle.Italic,
+            modifier = Modifier
                 .padding(start = 38.dp)
                 .fillMaxWidth()
         )
@@ -118,14 +122,7 @@ fun MainContent(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "Welcome, please sign in:",
-            textAlign = TextAlign.Left,
-            fontStyle = FontStyle.Italic,
-            modifier = Modifier
-                .padding(start = 38.dp)
-                .fillMaxWidth()
-        )
+        CombinedSignInStatusMessage(isError = authScreenUiState.isErrorAuth)
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -161,7 +158,7 @@ fun MainContent(
                             navController.navigate(AppScreens.MAIN_FLOW) {
                                 popUpTo(AppScreens.AUTH_FLOW) { inclusive = true }
                             }
-                            authViewModel.statusIsSuccessAuth()
+                            authViewModel.statusResetAuth()
                         },
                         onFail = {
                             authViewModel.statusIsErrorAuth()
@@ -210,13 +207,6 @@ fun AuthScreen(
         ) {
             Title()
         }
-
-        SignInStatusMessage(
-            authScreenUiState.isVisibleAuth,
-            authScreenUiState.isErrorAuth
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
 
         AnimatedVisibility(
             visible = authScreenUiState.mainContentVisible,

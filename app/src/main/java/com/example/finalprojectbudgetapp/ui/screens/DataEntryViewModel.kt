@@ -84,4 +84,13 @@ class DataEntryViewModel: ViewModel() {
             )
         }
     }
+
+    fun uiStateFullReset() {
+        uiState.value.isVisible = false
+        uiState.value.isError = false
+        uiState.value.name = ""
+        uiState.value.amount = ""
+        uiState.value.description = ""
+        uiState.value.date = ""
+    }
 }

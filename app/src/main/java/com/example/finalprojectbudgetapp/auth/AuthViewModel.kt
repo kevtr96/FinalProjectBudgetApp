@@ -18,7 +18,6 @@ data class AuthScreenUiState(
     val mainContentVisible: Boolean = false,
 
     val isErrorAuth: Boolean = false,
-    val isVisibleAuth: Boolean = false,
     val isErrorSignUp: Boolean = false,
     val isVisibleSignUp: Boolean = false
 )
@@ -133,13 +132,6 @@ class AuthViewModel: ViewModel() {
     }
 
 
-    fun updateVisibilityStatusAuth(status: Boolean) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                isVisibleAuth = status
-            )
-        }
-    }
     fun updateErrorStatusAuth(status: Boolean) {
         _uiState.update { currentState ->
             currentState.copy(
@@ -147,16 +139,10 @@ class AuthViewModel: ViewModel() {
             )
         }
     }
-    fun statusIsSuccessAuth() {
-        updateVisibilityStatusAuth(true)
-        updateErrorStatusAuth(false)
-    }
     fun statusResetAuth() {
-        updateVisibilityStatusAuth(false)
         updateErrorStatusAuth(false)
     }
     fun statusIsErrorAuth() {
-        updateVisibilityStatusAuth(true)
         updateErrorStatusAuth(true)
     }
 

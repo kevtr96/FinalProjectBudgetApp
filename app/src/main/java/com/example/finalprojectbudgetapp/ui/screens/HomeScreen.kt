@@ -75,6 +75,8 @@ fun HomeScreen(
     authViewModel: AuthViewModel,
     homeScreenViewModel: HomeScreenViewModel,
     homeScreenUiState: HomeScreenUiState,
+    dataEntryViewModel: DataEntryViewModel,
+    dataListViewModel: DataListViewModel,
     expensesViewModel: ExpensesViewModel
 ) {
     val monthExpenses by expensesViewModel.thisMonth(authViewModel.user?.uid).collectAsState()
@@ -144,6 +146,9 @@ fun HomeScreen(
                 navController.navigate(AppScreens.AUTH_FLOW)  {
                     popUpTo(AppScreens.MAIN_FLOW) { inclusive = true }
                 }
+                homeScreenViewModel.uiStateFullReset()
+                dataEntryViewModel.uiStateFullReset()
+                dataListViewModel.uiStateFullReset()
             }
         ) {
             Text("Sign out")

@@ -66,4 +66,9 @@ class HomeScreenViewModel: ViewModel() {
             return "0"
         }
     }
+
+    fun uiStateFullReset() {
+        uiState.value.expanded = false
+        uiState.value.selected = Filters.MONTH
+    }
 }

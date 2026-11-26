@@ -30,4 +30,9 @@ class DataListViewModel: ViewModel() {
             )
         }
     }
+
+    fun uiStateFullReset() {
+        uiState.value.month = ""
+        uiState.value.year = ""
+    }
 }

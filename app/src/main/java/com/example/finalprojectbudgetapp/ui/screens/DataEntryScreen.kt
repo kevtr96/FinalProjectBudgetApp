@@ -3,8 +3,10 @@ package com.example.finalprojectbudgetapp.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -81,7 +83,15 @@ fun DataEntryScreen(
             isError = dataEntryUiState.isError
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = "Enter an expense:",
+            textAlign = TextAlign.Center,
+            fontStyle = FontStyle.Italic,
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
 
         DataEntryField(
             labelText = "Name:",

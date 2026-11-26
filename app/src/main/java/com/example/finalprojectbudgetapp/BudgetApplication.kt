@@ -86,6 +86,8 @@ fun BudgetApp() {
                     authViewModel,
                     homeScreenViewModel,
                     homeScreenUiState,
+                    dataEntryViewModel,
+                    dataListViewModel,
                     expensesViewModel
                 )
             }
