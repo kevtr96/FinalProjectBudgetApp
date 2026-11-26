@@ -130,6 +130,12 @@ class AuthViewModel: ViewModel() {
             )
         }
     }
+    fun introAnimation() {
+        updateVisibilityTitle1(true)
+        updateVisibilityTitle2(true)
+        updateVisibilityTitle3(true)
+        updateVisibilityMain(true)
+    }
 
     fun updateVisibilityStatusAuth(status: Boolean) {
         _uiState.update { currentState ->

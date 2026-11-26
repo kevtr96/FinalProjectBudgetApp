@@ -71,53 +71,36 @@ fun SignInStatusMessage(isVisible: Boolean, isError: Boolean) {
 }
 
 @Composable
-fun Title(
-    authScreenUiState: AuthScreenUiState
-) {
+fun Title() {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        AnimatedVisibility(
-            visible = authScreenUiState.titleTextVisible1,
-            enter = fadeIn(animationSpec = tween(durationMillis = 750))
-        ) {
-            Text(
-                text = "Simple",
-                textAlign = TextAlign.Left,
-                fontSize = 48.sp,
-                modifier = Modifier
-                    .padding(start = 32.dp, bottom = 2.dp)
-                    .fillMaxWidth()
-            )
-        }
-        AnimatedVisibility(
-            visible = authScreenUiState.titleTextVisible2,
-            enter = fadeIn(animationSpec = tween(durationMillis = 750))
-        ) {
-            Text(
-                text = "Expense",
-                textAlign = TextAlign.Left,
-                fontSize = 48.sp,
-                modifier = Modifier
-                    .padding(start = 32.dp, bottom = 2.dp)
-                    .fillMaxWidth()
-            )
-        }
-        AnimatedVisibility(
-            visible = authScreenUiState.titleTextVisible3,
-            enter = fadeIn(animationSpec = tween(durationMillis = 750))
-        ) {
-            Text(
-                text = "Tracker.",
-                textAlign = TextAlign.Left,
-                fontStyle = FontStyle.Italic,
-                fontSize = 48.sp,
-                modifier = Modifier
-                    .padding(start = 32.dp, bottom = 16.dp)
-                    .fillMaxWidth()
-            )
-        }
+        Text(
+            text = "Simple",
+            textAlign = TextAlign.Left,
+            fontSize = 48.sp,
+            modifier = Modifier
+                .padding(start = 32.dp, bottom = 2.dp)
+                .fillMaxWidth()
+        )
+        Text(
+            text = "Expense",
+            textAlign = TextAlign.Left,
+            fontSize = 48.sp,
+            modifier = Modifier
+                .padding(start = 32.dp, bottom = 2.dp)
+                .fillMaxWidth()
+        )
+        Text(
+            text = "Tracker.",
+            textAlign = TextAlign.Left,
+            fontStyle = FontStyle.Italic,
+            fontSize = 48.sp,
+            modifier = Modifier
+                .padding(start = 32.dp, bottom = 16.dp)
+                .fillMaxWidth()
+        )
     }
 }
 
@@ -205,19 +188,6 @@ fun MainContent(
 }
 
 @Composable
-fun IntroAnimation(
-    authViewModel: AuthViewModel
-) {
-    LaunchedEffect(Unit) {
-        delay(500)
-        authViewModel.updateVisibilityTitle1(true)
-        authViewModel.updateVisibilityTitle2(true)
-        authViewModel.updateVisibilityTitle3(true)
-        authViewModel.updateVisibilityMain(true)
-    }
-}
-
-@Composable
 fun AuthScreen(
     navController: NavController,
     authViewModel: AuthViewModel,
@@ -227,7 +197,12 @@ fun AuthScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Title(authScreenUiState)
+        AnimatedVisibility(
+            visible = authScreenUiState.titleTextVisible3,
+            enter = slideInVertically(animationSpec = tween(durationMillis = 1500)) + fadeIn(animationSpec = tween(durationMillis = 1500))
+        ) {
+            Title()
+        }
         //Text(authScreenUiState.resultMessage) // debug
 
         SignInStatusMessage(
@@ -239,7 +214,7 @@ fun AuthScreen(
 
         AnimatedVisibility(
             visible = authScreenUiState.mainContentVisible,
-            enter = fadeIn(animationSpec = tween(durationMillis = 750))
+            enter = slideInVertically(animationSpec = tween(durationMillis = 1500)) + fadeIn(animationSpec = tween(durationMillis = 1500))
         ) {
             MainContent(
                 navController,
@@ -248,6 +223,6 @@ fun AuthScreen(
             )
         }
 
-        IntroAnimation(authViewModel)
+        authViewModel.introAnimation()
     }
 }
