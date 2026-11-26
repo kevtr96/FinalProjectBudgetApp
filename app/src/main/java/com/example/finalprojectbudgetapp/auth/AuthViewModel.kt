@@ -11,6 +11,12 @@ data class AuthScreenUiState(
     var email: String = "",
     var password: String = "",
     val passwordConfirmation: String = "",
+
+    val titleTextVisible1: Boolean = false,
+    val titleTextVisible2: Boolean = false,
+    val titleTextVisible3: Boolean = false,
+    val mainContentVisible: Boolean = false,
+
     val isErrorAuth: Boolean = false,
     val isVisibleAuth: Boolean = false,
     val isErrorSignUp: Boolean = false,
@@ -61,6 +67,7 @@ class AuthViewModel: ViewModel() {
     fun signOut() {
         auth.signOut()
     }
+
     fun updateEmailFieldState(entry: String) {
         _uiState.update { currentState ->
             currentState.copy(
@@ -91,6 +98,35 @@ class AuthViewModel: ViewModel() {
                 email = "" ,
                 password = "",
                 passwordConfirmation = ""
+            )
+        }
+    }
+
+    fun updateVisibilityTitle1(isVisible: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                titleTextVisible1 = isVisible
+            )
+        }
+    }
+    fun updateVisibilityTitle2(isVisible: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                titleTextVisible2 = isVisible
+            )
+        }
+    }
+    fun updateVisibilityTitle3(isVisible: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                titleTextVisible3 = isVisible
+            )
+        }
+    }
+    fun updateVisibilityMain(isVisible: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                mainContentVisible = isVisible
             )
         }
     }

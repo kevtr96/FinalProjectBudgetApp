@@ -1,5 +1,10 @@
 package com.example.finalprojectbudgetapp.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.estimateAnimationDurationMillis
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +17,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -27,6 +33,7 @@ import com.example.finalprojectbudgetapp.auth.AuthScreenUiState
 import com.example.finalprojectbudgetapp.auth.AuthViewModel
 import com.example.finalprojectbudgetapp.ui.theme.ErrorTextColor
 import com.example.finalprojectbudgetapp.ui.theme.PrimaryColor
+import kotlinx.coroutines.delay
 
 @Composable
 fun PasswordEntryField(
@@ -64,7 +71,58 @@ fun SignInStatusMessage(isVisible: Boolean, isError: Boolean) {
 }
 
 @Composable
-fun AuthScreen(
+fun Title(
+    authScreenUiState: AuthScreenUiState
+) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        AnimatedVisibility(
+            visible = authScreenUiState.titleTextVisible1,
+            enter = fadeIn(animationSpec = tween(durationMillis = 750))
+        ) {
+            Text(
+                text = "Simple",
+                textAlign = TextAlign.Left,
+                fontSize = 48.sp,
+                modifier = Modifier
+                    .padding(start = 32.dp, bottom = 2.dp)
+                    .fillMaxWidth()
+            )
+        }
+        AnimatedVisibility(
+            visible = authScreenUiState.titleTextVisible2,
+            enter = fadeIn(animationSpec = tween(durationMillis = 750))
+        ) {
+            Text(
+                text = "Expense",
+                textAlign = TextAlign.Left,
+                fontSize = 48.sp,
+                modifier = Modifier
+                    .padding(start = 32.dp, bottom = 2.dp)
+                    .fillMaxWidth()
+            )
+        }
+        AnimatedVisibility(
+            visible = authScreenUiState.titleTextVisible3,
+            enter = fadeIn(animationSpec = tween(durationMillis = 750))
+        ) {
+            Text(
+                text = "Tracker.",
+                textAlign = TextAlign.Left,
+                fontStyle = FontStyle.Italic,
+                fontSize = 48.sp,
+                modifier = Modifier
+                    .padding(start = 32.dp, bottom = 16.dp)
+                    .fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Composable
+fun MainContent(
     navController: NavController,
     authViewModel: AuthViewModel,
     authScreenUiState: AuthScreenUiState
@@ -73,41 +131,6 @@ fun AuthScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        /* TODO: look into 'AnimatedVisibility' */
-        Text(
-            text = "Simple",
-            textAlign = TextAlign.Left,
-            fontSize = 48.sp,
-            modifier = Modifier
-                .padding(start = 32.dp, bottom = 2.dp)
-                .fillMaxWidth()
-        )
-        Text(
-            text = "Expense",
-            textAlign = TextAlign.Left,
-            fontSize = 48.sp,
-            modifier = Modifier
-                .padding(start = 32.dp, bottom = 2.dp)
-                .fillMaxWidth()
-        )
-        Text(
-            text = "Tracker.",
-            textAlign = TextAlign.Left,
-            fontStyle = FontStyle.Italic,
-            fontSize = 48.sp,
-            modifier = Modifier
-                .padding(start = 32.dp, bottom = 16.dp)
-                .fillMaxWidth()
-        )
-        //Text(authScreenUiState.resultMessage) // debug
-
-        SignInStatusMessage(
-            authScreenUiState.isVisibleAuth,
-            authScreenUiState.isErrorAuth
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
         Text(
             text = "Welcome, please sign in:",
             textAlign = TextAlign.Left,
@@ -178,5 +201,53 @@ fun AuthScreen(
         ) {
             Text("Sign up")
         }
+    }
+}
+
+@Composable
+fun IntroAnimation(
+    authViewModel: AuthViewModel
+) {
+    LaunchedEffect(Unit) {
+        delay(500)
+        authViewModel.updateVisibilityTitle1(true)
+        authViewModel.updateVisibilityTitle2(true)
+        authViewModel.updateVisibilityTitle3(true)
+        authViewModel.updateVisibilityMain(true)
+    }
+}
+
+@Composable
+fun AuthScreen(
+    navController: NavController,
+    authViewModel: AuthViewModel,
+    authScreenUiState: AuthScreenUiState
+) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Title(authScreenUiState)
+        //Text(authScreenUiState.resultMessage) // debug
+
+        SignInStatusMessage(
+            authScreenUiState.isVisibleAuth,
+            authScreenUiState.isErrorAuth
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        AnimatedVisibility(
+            visible = authScreenUiState.mainContentVisible,
+            enter = fadeIn(animationSpec = tween(durationMillis = 750))
+        ) {
+            MainContent(
+                navController,
+                authViewModel,
+                authScreenUiState
+            )
+        }
+
+        IntroAnimation(authViewModel)
     }
 }
