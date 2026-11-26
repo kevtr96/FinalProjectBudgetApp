@@ -52,7 +52,6 @@ fun BudgetApp() {
     val dataListUiState by dataListViewModel.uiState.collectAsState()
 
     val expensesViewModel: ExpensesViewModel = viewModel()
-    expensesViewModel.setUid(authViewModel.user?.uid)
     val allExpenses by expensesViewModel.expenses.collectAsState()
     val monthExpenses by expensesViewModel.thisMonth.collectAsState()
     val ytdExpenses by expensesViewModel.yearToDate.collectAsState()
@@ -69,6 +68,7 @@ fun BudgetApp() {
                 AuthScreen(
                     navController,
                     authViewModel,
+                    expensesViewModel,
                     authScreenUiState
                 )
             }

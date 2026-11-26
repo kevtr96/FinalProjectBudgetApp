@@ -31,6 +31,7 @@ import androidx.navigation.NavController
 import com.example.finalprojectbudgetapp.AppScreens
 import com.example.finalprojectbudgetapp.auth.AuthScreenUiState
 import com.example.finalprojectbudgetapp.auth.AuthViewModel
+import com.example.finalprojectbudgetapp.data.ExpensesViewModel
 import com.example.finalprojectbudgetapp.ui.theme.ErrorTextColor
 import com.example.finalprojectbudgetapp.ui.theme.PrimaryColor
 import kotlinx.coroutines.delay
@@ -108,6 +109,7 @@ fun Title() {
 fun MainContent(
     navController: NavController,
     authViewModel: AuthViewModel,
+    expensesViewModel: ExpensesViewModel,
     authScreenUiState: AuthScreenUiState
 ) {
     Column(
@@ -156,6 +158,7 @@ fun MainContent(
                             navController.navigate(AppScreens.MAIN_FLOW) {
                                 popUpTo(AppScreens.AUTH_FLOW) { inclusive = true }
                             }
+                            expensesViewModel.setUid(authViewModel.user?.uid)
                             authViewModel.statusIsSuccessAuth()
                         },
                         onFail = {
@@ -191,6 +194,7 @@ fun MainContent(
 fun AuthScreen(
     navController: NavController,
     authViewModel: AuthViewModel,
+    expensesViewModel: ExpensesViewModel,
     authScreenUiState: AuthScreenUiState
 ) {
     Column(
@@ -219,6 +223,7 @@ fun AuthScreen(
             MainContent(
                 navController,
                 authViewModel,
+                expensesViewModel,
                 authScreenUiState
             )
         }
