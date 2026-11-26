@@ -14,6 +14,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.finalprojectbudgetapp.auth.AuthViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -37,7 +38,8 @@ data class Expense(
     val description: String,
     val day: Int?,
     val month: Int?,
-    val year: Int?
+    val year: Int?,
+    val uid: String?
 ) {
     fun amountInDollars(): String {
         var amount = "0.00"
@@ -50,17 +52,17 @@ data class Expense(
 
 @Dao
 interface ExpensesDao {
-    @Query("SELECT * FROM Expenses")
-    fun getAllExpenses(): Flow<List<Expense>>
+    @Query("SELECT * FROM Expenses WHERE uid = :uid")
+    fun getAllExpenses(uid: String?): Flow<List<Expense>>
 
-    @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year ORDER BY day DESC")
-    suspend fun filterExpenses(month: Int, year: Int): List<Expense>
+    @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year AND uid = :uid ORDER BY day DESC")
+    suspend fun filterExpenses(month: Int, year: Int, uid: String?): List<Expense>
 
-    @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year ORDER BY day DESC")
-    fun thisMonth(month: Int = currentMonth, year: Int = currentYear): Flow<List<Expense>>
+    @Query("SELECT * FROM Expenses WHERE month = :month AND year = :year AND uid = :uid ORDER BY day DESC")
+    fun thisMonth(month: Int = currentMonth, year: Int = currentYear, uid: String?): Flow<List<Expense>>
 
-    @Query("SELECT * FROM Expenses WHERE year = :year ORDER BY day DESC")
-    fun yearToDate(year: Int = currentYear): Flow<List<Expense>>
+    @Query("SELECT * FROM Expenses WHERE year = :year AND uid = :uid ORDER BY day DESC")
+    fun yearToDate(year: Int = currentYear, uid: String?): Flow<List<Expense>>
 
     @Query ("SELECT * FROM Expenses WHERE id = :id")
     suspend fun getExpense(id: Int): Expense?
@@ -91,12 +93,12 @@ fun createDatabase(context: Context): ExpensesDatabase {
 }
 
 class ExpensesRepository(private val expensesDao: ExpensesDao) {
-    val allExpenses: Flow<List<Expense>> = expensesDao.getAllExpenses()
-    val thisMonth: Flow<List<Expense>> = expensesDao.thisMonth()
-    val yearToDate: Flow<List<Expense>> = expensesDao.yearToDate()
+    fun allExpenses(uid: String?): Flow<List<Expense>> { return expensesDao.getAllExpenses(uid = uid) }
+    fun thisMonth(uid: String?): Flow<List<Expense>> { return expensesDao.thisMonth(uid = uid) }
+    fun yearToDate(uid: String?): Flow<List<Expense>> { return expensesDao.yearToDate(uid = uid) }
 
-    suspend fun filter(month: Int, year: Int): List<Expense> {
-        return expensesDao.filterExpenses(month, year)
+    suspend fun filter(month: Int, year: Int, uid: String?): List<Expense> {
+        return expensesDao.filterExpenses(month, year, uid)
     }
 
     suspend fun get(id: Int): Expense? {
@@ -121,21 +123,24 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
         createDatabase(application).expensesDao()
     )
 
-    val expenses: StateFlow<List<Expense>> = repository.allExpenses
+    var userId: String? = null
+    fun setUid(uid: String?) { userId = uid }
+
+    val expenses: StateFlow<List<Expense>> = repository.allExpenses(uid = userId)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
 
-    val thisMonth: StateFlow<List<Expense>> = repository.thisMonth
+    val thisMonth: StateFlow<List<Expense>> = repository.thisMonth(uid = userId)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
 
-    val yearToDate: StateFlow<List<Expense>> = repository.yearToDate
+    val yearToDate: StateFlow<List<Expense>> = repository.yearToDate(uid = userId)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
@@ -145,12 +150,12 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
     val _expensesFiltered = MutableStateFlow<List<Expense>>(emptyList())
     val expensesFiltered: StateFlow<List<Expense>> = _expensesFiltered.asStateFlow()
 
-    fun filterExpenses(month: Int?, year: Int?) {
+    fun filterExpenses(month: Int?, year: Int?, uid: String? = userId) {
         viewModelScope.launch {
             if (month != null && year != null ) {
-                _expensesFiltered.value = repository.filter(month, year)
+                _expensesFiltered.value = repository.filter(month, year, uid)
             } else {
-                _expensesFiltered.value = repository.filter(0, 0)
+                _expensesFiltered.value = repository.filter(0, 0, uid = null)
             }
         }
     }
@@ -192,7 +197,8 @@ class ExpensesViewModel(application: Application) : AndroidViewModel(application
                     description = description,
                     day = day,
                     month = month,
-                    year = year
+                    year = year,
+                    uid = userId
                 )
             )
         }

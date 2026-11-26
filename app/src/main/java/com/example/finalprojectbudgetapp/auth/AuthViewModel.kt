@@ -55,7 +55,7 @@ class AuthViewModel: ViewModel() {
     ) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnSuccessListener {
-                user = auth.currentUser
+                //user = auth.currentUser
                 onSuccess()
                 //updateResultMessageState("Account creation successful.") // debug
             }
