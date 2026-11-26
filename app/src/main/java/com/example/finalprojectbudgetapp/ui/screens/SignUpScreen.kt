@@ -66,8 +66,8 @@ fun SignUpScreen(
 
         //Text(authScreenUiState.resultMessage) // debug
         SignUpStatusMessage(
-            authScreenUiState.isVisible,
-            authScreenUiState.isError
+            authScreenUiState.isVisibleSignUp,
+            authScreenUiState.isErrorSignUp
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -121,20 +121,17 @@ fun SignUpScreen(
                 ) {
                     authViewModel.signUp(
                         email = authScreenUiState.email,
-                        password = authScreenUiState.password
-
-                    ) {
-                        authViewModel.clearAllFieldStates()
-                        /* TODO:
-                            this should be statusIsSuccess() in AuthViewModel or something
-                         */
-                        authViewModel.updateVisibilityStatus(true)
-                        authViewModel.updateErrorStatus(false)
-                    }
+                        password = authScreenUiState.password,
+                        onSuccess =  {
+                            authViewModel.clearAllFieldStates()
+                            authViewModel.statusIsSuccessSignUp()
+                        },
+                        onFail = {
+                            authViewModel.statusIsErrorSignUp()
+                        }
+                    )
                 } else {
-                    /* TODO: statusIsError() in AuthViewModel */
-                    authViewModel.updateVisibilityStatus(true)
-                    authViewModel.updateErrorStatus(true)
+                    authViewModel.statusIsErrorSignUp()
                 }
             }
         ) {
@@ -145,10 +142,11 @@ fun SignUpScreen(
 
         Button(
             onClick = {
-                navController.navigate(AppScreens.AUTH_FLOW)
-                /* TODO: statusReset() in AuthViewModel */
-                authViewModel.updateVisibilityStatus(false)
-                authViewModel.updateErrorStatus(false)
+                navController.navigate(AppScreens.AUTH_SCREEN) /*{
+                    popUpTo(AppScreens.SIGNUP_SCREEN) { inclusive = true }
+                }*/
+                authViewModel.statusResetSignUp()
+                authViewModel.statusResetAuth()
             }
         ) {
             Text("Back")

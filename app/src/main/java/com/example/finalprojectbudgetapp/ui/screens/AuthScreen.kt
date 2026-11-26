@@ -102,8 +102,8 @@ fun AuthScreen(
         //Text(authScreenUiState.resultMessage) // debug
 
         SignInStatusMessage(
-            authScreenUiState.isVisible,
-            authScreenUiState.isError
+            authScreenUiState.isVisibleAuth,
+            authScreenUiState.isErrorAuth
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -147,22 +147,18 @@ fun AuthScreen(
                         email = authScreenUiState.email,
                         password = authScreenUiState.password,
                         onSuccess = {
-                            navController.navigate(AppScreens.MAIN_FLOW)
-                            /* TODO: statusIsSuccess() in AuthViewModel */
-                            authViewModel.updateVisibilityStatus(false)
-                            authViewModel.updateErrorStatus(false)
+                            navController.navigate(AppScreens.MAIN_FLOW) {
+                                popUpTo(AppScreens.AUTH_FLOW) { inclusive = true }
+                            }
+                            authViewModel.statusIsSuccessAuth()
                         },
                         onFail = {
-                            /* TODO: statusIsError() in AuthViewModel */
-                            authViewModel.updateVisibilityStatus(true)
-                            authViewModel.updateErrorStatus(true)
+                            authViewModel.statusIsErrorAuth()
                         }
                     )
                     authViewModel.clearAllFieldStates()
                 } else {
-                    /* TODO: statusIsError() in AuthViewModel */
-                    authViewModel.updateVisibilityStatus(true)
-                    authViewModel.updateErrorStatus(true)
+                    authViewModel.statusIsErrorAuth()
                 }
             }
         ) {
@@ -173,18 +169,14 @@ fun AuthScreen(
 
         Button(
             onClick = {
-                navController.navigate(AppScreens.SIGNUP_SCREEN)
-                /* TODO: statusReset() in AuthViewModel,
-                    also look into implementing similar
-                    in the DataEntryScreen */
-                authViewModel.updateVisibilityStatus(false)
-                authViewModel.updateErrorStatus(false)
+                navController.navigate(AppScreens.SIGNUP_SCREEN) /*{
+                    popUpTo(AppScreens.AUTH_SCREEN) { inclusive = true }
+                }*/
+                authViewModel.statusResetAuth()
+                authViewModel.statusResetSignUp()
             }
         ) {
             Text("Sign up")
         }
     }
-
-    /* TODO: address the navigation stack loophole,
-        with popupto(), see pptx navigation lecture slides */
 }

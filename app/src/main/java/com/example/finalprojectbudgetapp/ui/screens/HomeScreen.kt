@@ -138,7 +138,9 @@ fun HomeScreen(
         Button(
             onClick = {
                 authViewModel.signOut()
-                navController.navigate(AppScreens.AUTH_FLOW)
+                navController.navigate(AppScreens.AUTH_FLOW)  {
+                    popUpTo(AppScreens.MAIN_FLOW) { inclusive = true }
+                }
             }
         ) {
             Text("Sign out")

@@ -11,8 +11,10 @@ data class AuthScreenUiState(
     var email: String = "",
     var password: String = "",
     val passwordConfirmation: String = "",
-    val isError: Boolean = false,
-    val isVisible: Boolean = false
+    val isErrorAuth: Boolean = false,
+    val isVisibleAuth: Boolean = false,
+    val isErrorSignUp: Boolean = false,
+    val isVisibleSignUp: Boolean = false
     //var resultMessage: String = "No result" // debug
 )
 
@@ -42,7 +44,8 @@ class AuthViewModel: ViewModel() {
     fun signUp(
         email: String,
         password: String,
-        onSuccess: () -> Unit
+        onSuccess: () -> Unit,
+        onFail: () -> Unit
     ) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnSuccessListener {
@@ -50,7 +53,8 @@ class AuthViewModel: ViewModel() {
                 onSuccess()
                 //updateResultMessageState("Account creation successful.") // debug
             }
-            .addOnSuccessListener {
+            .addOnFailureListener {
+                onFail()
                 //updateResultMessageState("Account creation failed.") // debug
             }
     }
@@ -90,20 +94,60 @@ class AuthViewModel: ViewModel() {
             )
         }
     }
-    fun updateVisibilityStatus(status: Boolean) {
+
+    fun updateVisibilityStatusAuth(status: Boolean) {
         _uiState.update { currentState ->
             currentState.copy(
-                isVisible = status
+                isVisibleAuth = status
+            )
+        }
+    }
+    fun updateErrorStatusAuth(status: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                isErrorAuth = status
+            )
+        }
+    }
+    fun statusIsSuccessAuth() {
+        updateVisibilityStatusAuth(true)
+        updateErrorStatusAuth(false)
+    }
+    fun statusResetAuth() {
+        updateVisibilityStatusAuth(false)
+        updateErrorStatusAuth(false)
+    }
+    fun statusIsErrorAuth() {
+        updateVisibilityStatusAuth(true)
+        updateErrorStatusAuth(true)
+    }
+
+    fun updateVisibilityStatusSignUp(status: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                isVisibleSignUp = status
+            )
+        }
+    }
+    fun updateErrorStatusSignUp(status: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                isErrorSignUp = status
             )
         }
     }
 
-    fun updateErrorStatus(status: Boolean) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                isError = status
-            )
-        }
+    fun statusIsSuccessSignUp() {
+        updateVisibilityStatusSignUp(true)
+        updateErrorStatusSignUp(false)
+    }
+    fun statusResetSignUp() {
+        updateVisibilityStatusSignUp(false)
+        updateErrorStatusSignUp(false)
+    }
+    fun statusIsErrorSignUp() {
+        updateVisibilityStatusSignUp(true)
+        updateErrorStatusSignUp(true)
     }
     /*fun updateResultMessageState(entry: String) {
         _uiState.update { currentState ->
