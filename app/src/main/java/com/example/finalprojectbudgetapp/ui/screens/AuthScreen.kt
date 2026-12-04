@@ -180,6 +180,7 @@ fun MainContent(
                 navController.navigate(AppScreens.SIGNUP_SCREEN)
                 authViewModel.statusResetAuth()
                 authViewModel.statusResetSignUp()
+                authViewModel.clearAllFieldStates()
             }
         ) {
             Text("Sign up")

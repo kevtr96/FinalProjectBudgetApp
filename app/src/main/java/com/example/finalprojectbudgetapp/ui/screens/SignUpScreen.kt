@@ -149,6 +149,7 @@ fun SignUpScreen(
                 navController.navigate(AppScreens.AUTH_SCREEN)
                 authViewModel.statusResetSignUp()
                 authViewModel.statusResetAuth()
+                authViewModel.clearAllFieldStates()
             }
         ) {
             Text("Back")
